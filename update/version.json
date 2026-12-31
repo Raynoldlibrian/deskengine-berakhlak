@@ -1,6 +1,6 @@
 {
     "html_url":  "https://raw.githubusercontent.com/Raynoldlibrian/deskengine-berakhlak/main/update/berakhlak-sidebar-ringan/index.html",
     "setup_url":  "https://github.com/Raynoldlibrian/deskengine-berakhlak/releases/latest",
-    "version":  "1.2.2",
-    "notes":  "Hilangkan sisa scrollbar pada 02 Akuntabel \u0026 05 Loyal (+38px ruang lega) sambil menjaga seluruh daun lotus tetap 100% utuh."
+    "version":  "1.2.3",
+    "notes":  "Perlega tinggi kolam Koi ke 176px mengisi ruang bawah logo secara pas (0 scrollbar) \u0026 hilangkan kotak tooltip bawaan saat hover gelembung."
 }
