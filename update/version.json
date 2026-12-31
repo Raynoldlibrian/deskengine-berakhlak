@@ -1,6 +1,6 @@
 {
     "html_url":  "https://raw.githubusercontent.com/Raynoldlibrian/deskengine-berakhlak/main/update/berakhlak-sidebar-ringan/index.html",
     "setup_url":  "https://github.com/Raynoldlibrian/deskengine-berakhlak/releases/latest",
-    "version":  "1.2.1",
-    "notes":  "Naikkan blok Core Value (+28px ruang lega, bebas scrollbar saat Akuntabel/Loyal), perkecil jarak logo #bangga melayani bangsa, \u0026 pill tanggal agenda warna lembut lapis ke-3."
+    "version":  "1.2.2",
+    "notes":  "Hilangkan sisa scrollbar pada 02 Akuntabel \u0026 05 Loyal (+38px ruang lega) sambil menjaga seluruh daun lotus tetap 100% utuh."
 }
