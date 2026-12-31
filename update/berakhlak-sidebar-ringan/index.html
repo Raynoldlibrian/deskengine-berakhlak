@@ -1,0 +1,2458 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASN BerAKHLAK Sidebar (Ringan) — DeskEngine</title>
+  <link rel="stylesheet" href="assets/fonts/fonts.css" />
+  <style>
+    :root {
+      --font-display: 'Bricolage Grotesque', 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Consolas', monospace;
+      --font-clock: 'Impact', 'Arial Narrow', 'Franklin Gothic Condensed', 'Bahnschrift Condensed', sans-serif;
+      --scrollbar-thumb: rgba(100, 110, 120, 0.42);
+      --scrollbar-track: transparent;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: transparent !important;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    .scroller {
+      scrollbar-width: thin;
+      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    }
+    @supports not (scrollbar-color: auto) {
+      .scroller::-webkit-scrollbar { width: 5px; height: 5px; }
+      .scroller::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 9999px; }
+      .scroller::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+    }
+
+    /* =====================================================================
+       RIGHT-DOCKED FLOATING SIDEBAR STAGE (OVER USER'S REAL WINDOWS WALLPAPER)
+       ===================================================================== */
+    #desktop-stage {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      justify-content: flex-end;
+      align-items: stretch;
+      padding: 18px 20px 62px 20px;
+      pointer-events: none;
+    }
+
+    #sidebar-panel {
+      position: fixed;
+      top: 18px;
+      right: 20px;
+      bottom: 62px;
+      width: 344px;
+      border-radius: 28px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      pointer-events: auto;
+      transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    /* --- ACCENT 1: MERAH PUTIH NEUMORPHIC BERSIH (DEFAULT) --- */
+    #sidebar-panel.accent-merah {
+      background: linear-gradient(160deg, #F8F9FA 0%, #F1F3F6 100%);
+      color: #1A1F24;
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 12px 24px rgba(10, 18, 28, 0.20),
+        0 2px 6px rgba(0, 0, 0, 0.08),
+        inset 0 1px 1px rgba(255, 255, 255, 0.95);
+      --wave-1: #E30613;
+      --wave-2: rgba(227, 6, 19, 0.50);
+      --wave-3: rgba(227, 6, 19, 0.22);
+      --accent: #D60A16;
+      --accent-light: #EC1E2A;
+      --accent-dark: #A30710;
+      --accent-soft: rgba(214, 10, 22, 0.11);
+      --accent-ink: #A30710;
+      --neu-btn-bg: linear-gradient(145deg, #FFFFFF, #EAECEF);
+      --neu-btn-shadow: -3px -3px 7px rgba(255, 255, 255, 0.88), 3px 3px 8px rgba(168, 174, 184, 0.42);
+      --neu-btn-pressed: inset 3px 3px 6px rgba(168, 174, 184, 0.50), inset -2px -2px 6px rgba(255, 255, 255, 0.85);
+      --neu-accent-shadow: 0 4px 11px rgba(214, 10, 22, 0.30), inset 0 1px 1px rgba(255, 255, 255, 0.22);
+      --glass-btn: #F5F6F8;
+      --glass-line: rgba(26, 31, 36, 0.09);
+      --muted: #56606B;
+      --field-bg: #FFFFFF;
+      --field-border: rgba(26, 31, 36, 0.14);
+      --field-card: rgba(255, 255, 255, 0.78);
+      --seg-bg: #ECEEF2;
+      --seg-text: #36404A;
+      --upacara-bg: #FFF8EB;
+      --upacara-title: #8A530D;
+      --note-cream: #FFF8DC;
+      --note-sage: #E6F4EC;
+      --note-peach: #FDECE6;
+      --note-sky: #E6F1FA;
+      --note-ink: #1D232A;
+    }
+
+    /* --- ACCENT 2: WARM NEUMORPHIC DEEP TEAL --- */
+    #sidebar-panel.accent-teal {
+      background: linear-gradient(160deg, #F5F1E9 0%, #EFE9DF 100%);
+      color: #1F2626;
+      border: 1px solid rgba(255, 252, 246, 0.85);
+      box-shadow:
+        0 20px 46px rgba(10, 32, 34, 0.28),
+        inset 0 1px 1px rgba(255, 255, 255, 0.90);
+      --wave-1: #0E555B;
+      --wave-2: rgba(14, 85, 91, 0.48);
+      --wave-3: rgba(14, 85, 91, 0.20);
+      --accent: #0E555B;
+      --accent-light: #166C73;
+      --accent-dark: #093F44;
+      --accent-soft: rgba(14, 85, 91, 0.12);
+      --accent-ink: #093F44;
+      --neu-btn-bg: linear-gradient(145deg, #F6F2EA, #E9E2D5);
+      --neu-btn-shadow: -3px -3px 7px rgba(255, 250, 242, 0.72), 3px 3px 8px rgba(172, 160, 140, 0.38);
+      --neu-btn-pressed: inset 3px 3px 6px rgba(156, 144, 126, 0.48), inset -2px -2px 6px rgba(255, 252, 246, 0.60);
+      --neu-accent-shadow: 0 4px 11px rgba(14, 85, 91, 0.30), inset 0 1px 1px rgba(255, 252, 246, 0.20);
+      --glass-btn: #F3EFE7;
+      --glass-line: rgba(31, 38, 38, 0.09);
+      --muted: #5C5852;
+      --field-bg: #FCF9F4;
+      --field-border: rgba(31, 38, 38, 0.14);
+      --field-card: rgba(255, 252, 246, 0.72);
+      --seg-bg: #E8E1D4;
+      --seg-text: #383B3A;
+      --upacara-bg: #FBF1DB;
+      --upacara-title: #7D4A0A;
+      --note-cream: #FCF4D4;
+      --note-sage: #E2F0E8;
+      --note-peach: #F9E6DF;
+      --note-sky: #E2EEF7;
+      --note-ink: #1F2626;
+    }
+
+    /* --- ACCENT 3: DARK SLATE EXECUTIVE --- */
+    #sidebar-panel.accent-dark {
+      background: linear-gradient(160deg, #1C232C 0%, #151B22 100%);
+      color: #F3F6FA;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 24px 52px rgba(0, 0, 0, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      --wave-1: #C81D25;
+      --wave-2: rgba(200, 29, 37, 0.46);
+      --wave-3: rgba(200, 29, 37, 0.18);
+      --accent: #E53840;
+      --accent-light: #F04D55;
+      --accent-dark: #B51F27;
+      --accent-soft: rgba(229, 56, 64, 0.20);
+      --accent-ink: #FFAAB0;
+      --neu-btn-bg: linear-gradient(145deg, #242D38, #192028);
+      --neu-btn-shadow: -2px -2px 6px rgba(255, 255, 255, 0.06), 3px 3px 8px rgba(0, 0, 0, 0.45);
+      --neu-btn-pressed: inset 3px 3px 6px rgba(0, 0, 0, 0.55), inset -2px -2px 5px rgba(255, 255, 255, 0.05);
+      --neu-accent-shadow: 0 4px 12px rgba(229, 56, 64, 0.34);
+      --glass-btn: #232B35;
+      --glass-line: rgba(255, 255, 255, 0.10);
+      --muted: #A9B5C2;
+      --field-bg: #222B36;
+      --field-border: rgba(255, 255, 255, 0.14);
+      --field-card: rgba(255, 255, 255, 0.06);
+      --seg-bg: #232C37;
+      --seg-text: #D7E0EA;
+      --upacara-bg: rgba(196, 122, 28, 0.16);
+      --upacara-title: #F5C276;
+      --note-cream: #3A3422;
+      --note-sage: #22352C;
+      --note-peach: #3B2825;
+      --note-sky: #22303D;
+      --note-ink: #F1F5F9;
+    }
+
+    /* =====================================================================
+       TOP SWEPT 3-LAYER CURVED WAVE HEADER
+       ===================================================================== */
+    .wave-header {
+      position: relative;
+      height: 132px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .wave-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .clock-wrap {
+      position: relative;
+      z-index: 2;
+      padding: 16px 22px 0 22px;
+      color: #FFFFFF;
+    }
+    #clock-time {
+      font-family: var(--font-clock);
+      font-size: 54px;
+      line-height: 0.9;
+      letter-spacing: -0.5px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+    }
+    #clock-date {
+      font-family: 'Arial Narrow', var(--font-sans);
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-top: 6px;
+      letter-spacing: 0.3px;
+      opacity: 0.96;
+    }
+
+    .gear-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 3;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--glass-line);
+      background: var(--glass-btn);
+      color: inherit;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+      transition: transform 0.18s ease, background 0.15s ease, color 0.15s ease;
+    }
+    .gear-btn:hover,
+    .gear-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: transparent;
+    }
+    .gear-btn:hover { transform: rotate(28deg) scale(1.06); }
+    .gear-btn.active { transform: rotate(90deg); }
+
+    /* =====================================================================
+       MAIN CONTAINER / FRAME UTAMA (BERAKHLAK + SEMUA VIEW INLINE)
+       ===================================================================== */
+    .main-stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 8px 18px 10px 18px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stage-view {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      animation: stageFade 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .stage-view.active {
+      display: flex;
+    }
+    #view-berakhlak.active {
+      flex: 1 1 auto;
+      min-height: 100%;
+    }
+    .koi-pond-wrap {
+      margin: auto -18px -10px -18px;
+      padding-top: 4px;
+      flex: 0 0 136px;
+      height: 136px;
+      border-radius: 0;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      box-shadow: none;
+    }
+    #sidebar-panel.accent-teal .koi-pond-wrap,
+    #sidebar-panel.accent-dark .koi-pond-wrap {
+      background: transparent;
+      box-shadow: none;
+    }
+    .koi-pond-wrap canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    @keyframes stageFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Shared Inline View Header */
+    .inline-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid var(--glass-line);
+    }
+    .inline-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .inline-title {
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .ico {
+      width: 13px;
+      height: 13px;
+      display: inline-block;
+      vertical-align: -0.15em;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+    .ico-sm { width: 11px; height: 11px; }
+    .ico-lg { width: 15px; height: 15px; }
+    .inline-title .ico { color: var(--accent); }
+    .inline-pill {
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 9999px;
+      border: 1px solid var(--glass-line);
+      background: var(--glass-btn);
+      color: inherit;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .inline-pill:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: transparent;
+    }
+    .inline-pill.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: transparent;
+    }
+    .inline-pill.primary:hover { background: var(--accent-dark); }
+
+    /* Shared Inline Inputs & Buttons */
+    .s-field { display: flex; flex-direction: column; gap: 4px; }
+    .s-field label { font-size: 11px; font-weight: 700; color: var(--muted); }
+    .s-input {
+      width: 100%;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--field-border);
+      background: var(--field-bg);
+      color: inherit;
+      user-select: text;
+      outline: none;
+    }
+    .s-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2.5px var(--accent-soft);
+    }
+    .s-btn {
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 9999px;
+      border: 1px solid var(--field-border);
+      background: var(--field-bg);
+      color: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .s-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .s-btn-primary {
+      background: var(--accent);
+      color: #FFFFFF !important;
+      border-color: transparent;
+      box-shadow: var(--neu-accent-shadow);
+    }
+    .s-btn-primary:hover { background: var(--accent-dark); }
+    .s-row-add { display: flex; gap: 6px; }
+
+    /* --- VIEW 1: CORE VALUE ASN BerAKHLAK --- */
+    .berakhlak-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .berakhlak-badge-row { display: flex; align-items: center; gap: 8px; }
+    .val-num {
+      position: relative;
+      overflow: hidden;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 800;
+      color: #FFFFFF;
+      background: var(--accent);
+      padding: 3px 8px;
+      border-radius: 8px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+    }
+    .val-num::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.42) 50%, transparent 80%);
+      transform: translateX(-140%);
+      animation: badgeSheen 7.5s ease-in-out infinite;
+    }
+    @keyframes badgeSheen {
+      0%, 76% { transform: translateX(-140%); }
+      92%, 100% { transform: translateX(140%); }
+    }
+    .val-progress {
+      height: 3px;
+      width: 100%;
+      border-radius: 9999px;
+      background: var(--accent-soft);
+      overflow: hidden;
+      margin-top: -4px;
+    }
+    .val-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, var(--accent-light), var(--accent));
+      transition: width 1s linear;
+    }
+    .val-progress.soon .val-progress-fill {
+      animation: soonPulse 1.8s ease-in-out infinite;
+    }
+    .val-timer.soon {
+      color: var(--accent);
+      font-weight: 800;
+      animation: soonPulse 1.8s ease-in-out infinite;
+    }
+    @keyframes soonPulse {
+      0%, 100% { opacity: 1; }
+      50%      { opacity: 0.48; }
+    }
+    #sidebar-panel.is-paused *, #sidebar-panel.is-paused *::after {
+      animation-play-state: paused !important;
+    }
+    .val-eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .val-controls { display: flex; align-items: center; gap: 5px; }
+    .val-timer { font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); margin-right: 2px; }
+    .step-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid var(--glass-line);
+      background: var(--glass-btn);
+      color: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .step-btn:hover { background: var(--accent); color: #fff; border-color: transparent; }
+
+    #val-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.3px;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+    #val-points { list-style: none; display: flex; flex-direction: column; gap: 5px; transition: opacity 0.16s ease, transform 0.16s ease; }
+    #val-title.leaving, #val-points.leaving {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+    #val-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 12.5px;
+      line-height: 1.42;
+      padding: 5px 8px;
+      margin: 0 -8px;
+      border-radius: 10px;
+      border-left: 2.5px solid transparent;
+      transition: background 0.45s ease, border-color 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #val-points li.pt-spot {
+      background: var(--accent-soft);
+      border-left-color: var(--accent);
+      transform: translateX(3px);
+    }
+    #val-points li.pt-spot .pt-check {
+      transform: scale(1.14);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .pt-check {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .bangga-row { display: flex; align-items: center; padding-top: 4px; }
+    .bangga-logo-wrap { position: relative; display: inline-flex; align-items: center; cursor: help; }
+    .bangga-logo { height: 34px; width: auto; display: block; object-fit: contain; }
+    #sidebar-panel.accent-dark .bangga-logo-wrap {
+      background: rgba(255, 255, 255, 0.90);
+      padding: 4px 10px;
+      border-radius: 10px;
+    }
+    .bangga-tooltip {
+      position: absolute;
+      left: 0;
+      bottom: calc(100% + 8px);
+      width: 280px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: #1F252D;
+      color: #F4F7FA;
+      font-size: 10px;
+      line-height: 1.4;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+      opacity: 0;
+      transform: translateY(4px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 20;
+      word-break: break-all;
+    }
+    .bangga-logo-wrap:hover .bangga-tooltip { opacity: 1; transform: translateY(0); }
+
+    @keyframes valIn {
+      from { opacity: 0; transform: translateY(10px); filter: blur(3px); }
+      to   { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+    @keyframes ptIn {
+      from { opacity: 0; transform: translateX(-8px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    .anim-val { animation: valIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .anim-pt  { animation: ptIn 0.40s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    /* --- VIEW 2: INLINE PENGATURAN --- */
+    #form-profil { display: flex; flex-direction: column; gap: 9px; padding-bottom: 4px; }
+    .s-seg-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+    .s-seg-btn {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 4px;
+      border-radius: 9px;
+      border: 1.5px solid var(--field-border);
+      background: var(--seg-bg);
+      color: var(--seg-text);
+      cursor: pointer;
+      transition: all 0.14s ease;
+      text-align: center;
+    }
+    .s-seg-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .s-seg-btn.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+      box-shadow: 0 3px 9px var(--accent-soft);
+    }
+    .s-backup-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: var(--field-card);
+      border: 1px solid var(--glass-line);
+    }
+    .s-actions { display: flex; justify-content: flex-end; gap: 7px; padding-top: 2px; }
+
+    /* --- VIEW 3: INLINE AGENDA & KALENDER UPACARA --- */
+    .cal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .cal-nav { display: flex; align-items: center; gap: 4px; }
+    #cal-month-label { font-size: 12.5px; font-weight: 800; min-width: 112px; text-align: center; }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 2px;
+      text-align: center;
+      padding: 6px;
+      border-radius: 14px;
+      background: var(--field-card);
+      border: 1px solid var(--glass-line);
+    }
+    .cal-dow { font-size: 10px; font-weight: 800; color: var(--muted); padding: 2px 0 4px 0; }
+    .cal-dow.sun { color: var(--accent); }
+    .cal-day {
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: inherit;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .cal-day:hover { background: var(--accent-soft); }
+    .cal-day.other { opacity: 0.32; }
+    .cal-day.holiday, .cal-day.sunday { color: var(--accent); }
+    .cal-day.today { background: var(--accent); color: #fff !important; }
+    .cal-day.selected:not(.today) { border-color: var(--accent); background: var(--accent-soft); font-weight: 800; }
+    .cal-day.has-event::after {
+      content: ''; position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%);
+      width: 4px; height: 4px; border-radius: 50%; background: #0E555B;
+    }
+    .cal-day.today.has-event::after { background: #FFFFFF; }
+    .cal-day.has-sheet::before {
+      content: ''; position: absolute; top: 2px; right: 3px;
+      width: 4.5px; height: 4.5px; border-radius: 50%; background: #D98A1C;
+    }
+
+    .cal-sel-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+    .agenda-card {
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: var(--field-card);
+      border: 1px solid var(--glass-line);
+      font-size: 11.5px;
+      line-height: 1.4;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .agenda-card.upacara {
+      background: var(--upacara-bg);
+      border-left: 3px solid #D98A1C;
+    }
+    .agenda-del {
+      border: none;
+      background: none;
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1;
+      padding: 0 2px;
+    }
+    .agenda-del:hover { color: var(--accent); }
+
+    /* --- VIEW 4: INLINE DAFTAR TUGAS --- */
+    .todo-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: var(--field-card);
+      border: 1px solid var(--glass-line);
+    }
+    .todo-item.done { opacity: 0.58; }
+    .todo-item.done .todo-txt { text-decoration: line-through; }
+    .todo-chk {
+      width: 18px;
+      height: 18px;
+      margin-top: 1px;
+      border-radius: 5px;
+      border: 1.5px solid var(--field-border);
+      background: var(--field-bg);
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 11px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .todo-item.done .todo-chk { background: var(--accent); border-color: var(--accent); }
+    .todo-txt { flex: 1; font-size: 12px; line-height: 1.38; word-break: break-word; }
+
+    /* --- VIEW 5: INLINE CATATAN (STICKY NOTES) --- */
+    .notes-stack { display: flex; flex-direction: column; gap: 8px; }
+    .note-card {
+      border-radius: 13px;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      color: var(--note-ink);
+    }
+    .note-card.cream { background: var(--note-cream); }
+    .note-card.sage  { background: var(--note-sage); }
+    .note-card.peach { background: var(--note-peach); }
+    .note-card.sky   { background: var(--note-sky); }
+    .note-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px dashed rgba(128, 128, 128, 0.28);
+      padding-bottom: 4px;
+    }
+    .note-title {
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 11.5px;
+      border: none;
+      background: transparent;
+      color: inherit;
+      outline: none;
+      width: 100%;
+      user-select: text;
+    }
+    .note-body {
+      width: 100%;
+      min-height: 62px;
+      border: none;
+      background: transparent;
+      color: inherit;
+      resize: vertical;
+      outline: none;
+      font-family: inherit;
+      font-size: 11.5px;
+      line-height: 1.42;
+      user-select: text;
+    }
+
+    /* =====================================================================
+       STICKY NEUMORPHIC MENU BAR (TEPAT DI ATAS BATAS FRAME MASKOT)
+       ===================================================================== */
+    .icon-bar {
+      padding: 10px 18px 11px 18px;
+      border-top: 1px solid var(--glass-line);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .icon-action {
+      position: relative;
+      border-radius: 9999px;
+      padding: 8px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      background: var(--neu-btn-bg);
+      color: inherit;
+      box-shadow: var(--neu-btn-shadow);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-family: var(--font-sans);
+      transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .icon-action:hover,
+    .icon-action.active {
+      background: linear-gradient(180deg, var(--accent-light) 0%, var(--accent) 100%);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.18);
+      box-shadow: var(--neu-accent-shadow);
+    }
+    .icon-action:active {
+      box-shadow: var(--neu-btn-pressed);
+      transform: translateY(1px);
+    }
+    .icon-action .lbl { font-size: 11.5px; font-weight: 700; letter-spacing: 0.1px; }
+    .icon-badge {
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 9999px;
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .icon-action:hover .icon-badge,
+    .icon-action.active .icon-badge {
+      background: #fff;
+      color: var(--accent);
+    }
+
+    /* =====================================================================
+       FOOTER: LEFT = SPEECH + UNIT (TANPA BAR KINERJA) · RIGHT = MASCOT
+       ===================================================================== */
+    .panel-footer {
+      padding: 10px 14px 12px 20px;
+      border-top: 1px solid var(--glass-line);
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+      min-height: 152px;
+    }
+
+    .footer-left {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 4px;
+      padding-top: 1px;
+      padding-bottom: 2px;
+    }
+    #user-greeting {
+      font-family: var(--font-display);
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -0.1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #mascot-speech {
+      font-size: 11px;
+      line-height: 1.36;
+      font-style: italic;
+      color: var(--muted);
+    }
+    .footer-bottom {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .unit-row { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .unit-logo { height: 26px; width: auto; max-width: 28px; object-fit: contain; flex-shrink: 0; }
+    .unit-name {
+      font-size: 10.6px;
+      font-weight: 800;
+      line-height: 1.28;
+      white-space: normal;
+      word-break: break-word;
+    }
+    .footer-credit {
+      padding-top: 2px;
+      font-size: 9.8px;
+      font-weight: 600;
+      letter-spacing: 0.35px;
+      color: var(--muted);
+      opacity: 0.72;
+    }
+
+    .mascot-box {
+      flex: 0 0 132px;
+      width: 132px;
+      height: 146px;
+      position: relative;
+      cursor: pointer;
+      margin-right: -4px;
+      margin-bottom: -6px;
+      mix-blend-mode: multiply;
+      -webkit-mask-image: radial-gradient(ellipse 68% 82% at 50% 52%, #000 62%, transparent 96%);
+      mask-image: radial-gradient(ellipse 68% 82% at 50% 52%, #000 62%, transparent 96%);
+    }
+    #sidebar-panel.accent-dark .mascot-box {
+      mix-blend-mode: normal;
+      border-radius: 18px;
+      background: radial-gradient(circle at 50% 55%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.0) 76%);
+    }
+    .mascot-vid {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center bottom;
+      transform-origin: 50% 88%;
+      filter: brightness(1.07) contrast(1.07) saturate(1.04);
+      pointer-events: none;
+      opacity: 0;
+      z-index: 1;
+      transition: opacity 0.28s ease;
+      will-change: opacity;
+    }
+    .mascot-vid.under { opacity: 1; z-index: 1; transition: none; }
+    .mascot-vid.active { opacity: 1; z-index: 2; }
+    .mascot-box.is-static {
+      mix-blend-mode: normal !important;
+      -webkit-mask-image: none !important;
+      mask-image: none !important;
+      background: none !important;
+    }
+    .mascot-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center bottom;
+      transform-origin: 50% 100%;
+      pointer-events: none;
+      display: none;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.14));
+      animation: mascotBreathe 3.4s ease-in-out infinite;
+    }
+    .mascot-box.is-static .mascot-img { display: block; }
+    .mascot-box.is-static .mascot-vid { display: none; }
+    .mascot-img.hop { animation: mascotHop 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes mascotBreathe {
+      0%, 100% { transform: translateY(0) scale(1, 1); }
+      50%      { transform: translateY(-2.5px) scale(1.01, 0.99); }
+    }
+    @keyframes mascotHop {
+      0%   { transform: translateY(0) scale(1, 1); }
+      35%  { transform: translateY(-10px) scale(0.97, 1.04) rotate(-2deg); }
+      70%  { transform: translateY(0) scale(1.03, 0.97) rotate(1.5deg); }
+      100% { transform: translateY(0) scale(1, 1); }
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 70px;
+      right: 36px;
+      transform: translateY(14px);
+      background: #1B2128;
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 9999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 999;
+    }
+    #toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <div id="desktop-stage">
+    <aside id="sidebar-panel" class="accent-merah" data-interactive>
+      <!-- TOP SWEPT 3-LAYER CURVED WAVE HEADER -->
+      <header class="wave-header">
+        <svg class="wave-svg" viewBox="0 0 344 152" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,0 L306,0 C295,68 218,134 90,134 C50,134 20,124 0,113 Z" fill="var(--wave-3)" />
+          <path d="M0,0 L276,0 C265,66 192,134 80,134 C44,134 17,123 0,111 Z" fill="var(--wave-2)" />
+          <path d="M0,0 L244,0 C235,64 168,134 74,134 C40,134 14,122 0,110 Z" fill="var(--wave-1)" />
+        </svg>
+
+        <div class="clock-wrap">
+          <div id="clock-time">00:00</div>
+          <div id="clock-date">Selasa, 29/12/2026</div>
+        </div>
+
+        <button type="button" class="gear-btn" id="btn-open-profil" title="Pengaturan Profil &amp; Gaya Panel" aria-label="Pengaturan">
+          <svg class="ico ico-lg" viewBox="0 0 512 512" aria-hidden="true"><path d="M495.9 166.6c3.2 8.7 .5 18.4-6.4 24.6l-43.3 39.4c1.1 8.3 1.7 16.8 1.7 25.4s-.6 17.1-1.7 25.4l43.3 39.4c6.9 6.2 9.6 15.9 6.4 24.6c-4.4 11.9-9.7 23.3-15.8 34.3l-4.7 8.1c-6.6 11-14 21.4-22.1 31.2c-5.9 7.2-15.7 9.6-24.5 6.8l-55.7-17.7c-13.4 10.3-28.2 18.9-44 25.4l-12.5 57.1c-2 9.1-9 16.3-18.2 17.8c-13.8 2.3-28 3.5-42.5 3.5s-28.7-1.2-42.5-3.5c-9.2-1.5-16.2-8.7-18.2-17.8l-12.5-57.1c-15.8-6.5-30.6-15.1-44-25.4L83.1 425.9c-8.8 2.8-18.6 .3-24.5-6.8c-8.1-9.8-15.5-20.2-22.1-31.2l-4.7-8.1c-6.1-11-11.4-22.4-15.8-34.3c-3.2-8.7-.5-18.4 6.4-24.6l43.3-39.4C64.6 273.1 64 264.6 64 256s.6-17.1 1.7-25.4L22.4 191.2c-6.9-6.2-9.6-15.9-6.4-24.6c4.4-11.9 9.7-23.3 15.8-34.3l4.7-8.1c6.6-11 14-21.4 22.1-31.2c5.9-7.2 15.7-9.6 24.5-6.8l55.7 17.7c13.4-10.3 28.2-18.9 44-25.4l12.5-57.1c2-9.1 9-16.3 18.2-17.8C227.3 1.2 241.5 0 256 0s28.7 1.2 42.5 3.5c9.2 1.5 16.2 8.7 18.2 17.8l12.5 57.1c15.8 6.5 30.6 15.1 44 25.4l55.7-17.7c8.8-2.8 18.6-.3 24.5 6.8c8.1 9.8 15.5 20.2 22.1 31.2l4.7 8.1c6.1 11 11.4 22.4 15.8 34.3zM256 336a80 80 0 1 0 0-160 80 80 0 1 0 0 160z"/></svg>
+        </button>
+      </header>
+
+      <!-- MAIN CONTAINER / FRAME UTAMA (100% INLINE: BERAKHLAK, SETTINGS, AGENDA, TUGAS, CATATAN) -->
+      <main class="main-stage scroller" id="main-stage">
+        <!-- VIEW 1: CORE VALUE ASN BerAKHLAK (DEFAULT) -->
+        <section id="view-berakhlak" class="stage-view active" aria-live="polite">
+          <div class="berakhlak-top">
+            <div class="berakhlak-badge-row">
+              <span class="val-num" id="val-num">01</span>
+              <span class="val-eyebrow">ASN BerAKHLAK</span>
+            </div>
+            <div class="val-controls">
+              <span class="val-timer" id="val-timer">30m</span>
+              <button type="button" class="step-btn" id="btn-prev-val" aria-label="Nilai sebelumnya">‹</button>
+              <button type="button" class="step-btn" id="btn-next-val" aria-label="Nilai berikutnya">›</button>
+            </div>
+          </div>
+          <div class="val-progress" id="val-progress"><div class="val-progress-fill" id="val-progress-fill"></div></div>
+
+          <h1 id="val-title" class="anim-val">Berorientasi Pelayanan</h1>
+          <ul id="val-points"></ul>
+
+          <div class="bangga-row">
+            <div class="bangga-logo-wrap">
+              <img src="assets/logo_berakhlak.png" alt="#Bangga Melayani Bangsa" class="bangga-logo" />
+              <div class="bangga-tooltip">
+                <strong>Sumber gambar:</strong><br />
+                https://pngtree.com/freepng/logo-berakhlak-png-dan-bangga-melayani-bangsa-vector_8081466.html
+              </div>
+            </div>
+          </div>
+
+          <div class="koi-pond-wrap" id="koi-pond-wrap" title="Klik kolam untuk riak air &amp; beri pakan koi">
+            <canvas id="koi-pond-canvas"></canvas>
+          </div>
+        </section>
+
+        <!-- VIEW 2: PENGATURAN PANEL & PROFIL (INLINE) -->
+        <section id="view-settings" class="stage-view" aria-label="Pengaturan Panel dan Profil">
+          <div class="inline-head">
+            <h2 class="inline-title">
+              <svg class="ico" viewBox="0 0 512 512" aria-hidden="true"><path d="M495.9 166.6c3.2 8.7 .5 18.4-6.4 24.6l-43.3 39.4c1.1 8.3 1.7 16.8 1.7 25.4s-.6 17.1-1.7 25.4l43.3 39.4c6.9 6.2 9.6 15.9 6.4 24.6c-4.4 11.9-9.7 23.3-15.8 34.3l-4.7 8.1c-6.6 11-14 21.4-22.1 31.2c-5.9 7.2-15.7 9.6-24.5 6.8l-55.7-17.7c-13.4 10.3-28.2 18.9-44 25.4l-12.5 57.1c-2 9.1-9 16.3-18.2 17.8c-13.8 2.3-28 3.5-42.5 3.5s-28.7-1.2-42.5-3.5c-9.2-1.5-16.2-8.7-18.2-17.8l-12.5-57.1c-15.8-6.5-30.6-15.1-44-25.4L83.1 425.9c-8.8 2.8-18.6 .3-24.5-6.8c-8.1-9.8-15.5-20.2-22.1-31.2l-4.7-8.1c-6.1-11-11.4-22.4-15.8-34.3c-3.2-8.7-.5-18.4 6.4-24.6l43.3-39.4C64.6 273.1 64 264.6 64 256s.6-17.1 1.7-25.4L22.4 191.2c-6.9-6.2-9.6-15.9-6.4-24.6c4.4-11.9 9.7-23.3 15.8-34.3l4.7-8.1c6.6-11 14-21.4 22.1-31.2c5.9-7.2 15.7-9.6 24.5-6.8l55.7 17.7c13.4-10.3 28.2-18.9 44-25.4l12.5-57.1c2-9.1 9-16.3 18.2-17.8C227.3 1.2 241.5 0 256 0s28.7 1.2 42.5 3.5c9.2 1.5 16.2 8.7 18.2 17.8l12.5 57.1c15.8 6.5 30.6 15.1 44 25.4l55.7-17.7c8.8-2.8 18.6-.3 24.5 6.8c8.1 9.8 15.5 20.2 22.1 31.2l4.7 8.1c6.1 11 11.4 22.4 15.8 34.3zM256 336a80 80 0 1 0 0-160 80 80 0 1 0 0 160z"/></svg>
+              Pengaturan
+            </h2>
+            <button type="button" class="inline-pill" data-back>‹ Kembali</button>
+          </div>
+
+          <form id="form-profil">
+            <div class="s-field">
+              <label>Gaya Panel</label>
+              <div class="s-seg-group" id="seg-accent">
+                <button type="button" class="s-seg-btn" data-val="merah">Merah Putih</button>
+                <button type="button" class="s-seg-btn" data-val="teal">Deep Teal</button>
+                <button type="button" class="s-seg-btn" data-val="dark">Dark Slate</button>
+              </div>
+            </div>
+
+            <div class="s-field">
+              <label>Avatar Maskot ASN</label>
+              <div class="s-seg-group" id="seg-avatar">
+                <button type="button" class="s-seg-btn" data-val="pria">Pria</button>
+                <button type="button" class="s-seg-btn" data-val="hijab">Berhijab</button>
+                <button type="button" class="s-seg-btn" data-val="cewek">Wanita</button>
+              </div>
+            </div>
+
+            <div class="s-field">
+              <label for="prof-nama">Nama Pegawai</label>
+              <input id="prof-nama" type="text" class="s-input" />
+            </div>
+
+            <div class="s-field">
+              <label for="prof-unit">Unit Kerja / OPD</label>
+              <input id="prof-unit" type="text" class="s-input" />
+            </div>
+
+            <div class="s-field">
+              <label for="prof-logo">Logo Instansi (PNG/JPG)</label>
+              <input id="prof-logo" type="file" accept="image/*" class="s-input" style="padding:5px 8px;" />
+            </div>
+
+            <div class="s-field">
+              <label for="prof-sheet-url">Link Google Sheet Agenda Upacara</label>
+              <input id="prof-sheet-url" type="url" class="s-input" />
+            </div>
+
+            <div class="s-backup-box">
+              <span style="font-size:11px;font-weight:700;color:var(--muted);">Backup / Pindah PC</span>
+              <div style="display:flex;gap:5px;">
+                <button type="button" id="btn-export-json" class="s-btn" style="padding:4px 9px;font-size:11px;">
+                  <svg class="ico ico-sm" viewBox="0 0 512 512" aria-hidden="true"><path d="M288 32c0-17.7-14.3-32-32-32s-32 14.3-32 32V274.7l-73.4-73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l128 128c12.5 12.5 32.8 12.5 45.3 0l128-128c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L288 274.7V32zM64 352c-35.3 0-64 28.7-64 64v32c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V416c0-35.3-28.7-64-64-64H346.5l-45.3 45.3c-25 25-65.5 25-90.5 0L165.5 352H64zm368 56a24 24 0 1 1 0 48 24 24 0 1 1 0-48z"/></svg>
+                  Ekspor
+                </button>
+                <label class="s-btn" style="padding:4px 9px;font-size:11px;cursor:pointer;">
+                  <svg class="ico ico-sm" viewBox="0 0 512 512" aria-hidden="true"><path d="M288 109.3V352c0 17.7-14.3 32-32 32s-32-14.3-32-32V109.3l-73.4 73.4c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3l128-128c12.5-12.5 32.8-12.5 45.3 0l128 128c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L288 109.3zM64 352H192c0 35.3 28.7 64 64 64s64-28.7 64-64H448c35.3 0 64 28.7 64 64v32c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V416c0-35.3 28.7-64 64-64zM432 456a24 24 0 1 0 0-48 24 24 0 1 0 0 48z"/></svg>
+                  Impor <input type="file" id="input-import-json" accept="application/json" style="display:none;" />
+                </label>
+              </div>
+            </div>
+
+            <div class="s-actions">
+              <button type="button" class="s-btn" data-back>Batal</button>
+              <button type="submit" class="s-btn s-btn-primary">Simpan</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- VIEW 3: KALENDER & AGENDA UPACARA (INLINE) -->
+        <section id="view-agenda" class="stage-view" aria-label="Kalender dan Agenda Upacara">
+          <div class="inline-head">
+            <h2 class="inline-title">
+              <svg class="ico" viewBox="0 0 448 512" aria-hidden="true"><path d="M128 0c17.7 0 32 14.3 32 32V64H288V32c0-17.7 14.3-32 32-32s32 14.3 32 32V64h48c26.5 0 48 21.5 48 48v48H0V112C0 85.5 21.5 64 48 64H96V32c0-17.7 14.3-32 32-32zM0 192H448V464c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V192zm64 80v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16V272c0-8.8-7.2-16-16-16H80c-8.8 0-16 7.2-16 16zm128 0v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16V272c0-8.8-7.2-16-16-16H208c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16V272c0-8.8-7.2-16-16-16H336zM64 400v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16V400c0-8.8-7.2-16-16-16H80c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16V400c0-8.8-7.2-16-16-16H208zm112 16v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16V400c0-8.8-7.2-16-16-16H336c-8.8 0-16 7.2-16 16z"/></svg>
+              Agenda
+            </h2>
+            <div class="inline-head-actions">
+              <button type="button" class="inline-pill" id="btn-sync-sheet-now" title="Sinkron Agenda Upacara Google Sheet">
+                <svg class="ico ico-sm" viewBox="0 0 640 512" aria-hidden="true"><path d="M144 480C64.5 480 0 415.5 0 336c0-62.8 40.2-116.2 96.2-135.9c-.1-2.7-.2-5.4-.2-8.1c0-88.4 71.6-160 160-160c59.3 0 111 32.2 138.7 80.2C409.9 102 428.3 96 448 96c53 0 96 43 96 96c0 12.2-2.3 23.8-6.4 34.6C596 238.4 640 290.1 640 352c0 70.7-57.3 128-128 128H144zm79-167l80 80c9.4 9.4 24.6 9.4 33.9 0l80-80c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-39 39V184c0-13.3-10.7-24-24-24s-24 10.7-24 24V318.1l-39-39c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9z"/></svg>
+                Sync
+              </button>
+              <button type="button" class="inline-pill" data-back>‹ Kembali</button>
+            </div>
+          </div>
+
+          <div class="cal-bar">
+            <div class="cal-nav">
+              <button type="button" class="step-btn" id="cal-prev" aria-label="Bulan sebelumnya">‹</button>
+              <strong id="cal-month-label">Desember 2026</strong>
+              <button type="button" class="step-btn" id="cal-next" aria-label="Bulan berikutnya">›</button>
+            </div>
+            <button type="button" class="inline-pill" id="cal-today">Hari Ini</button>
+          </div>
+
+          <div class="cal-grid" id="cal-grid"></div>
+
+          <div class="cal-sel-bar">
+            <span id="cal-sel-label">Agenda Hari Ini</span>
+            <span id="cal-hol-label" style="color:var(--accent);font-size:10.5px;"></span>
+          </div>
+
+          <div id="cal-agenda-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+
+          <div class="s-row-add">
+            <input type="text" id="cal-agenda-input" class="s-input" placeholder="Tambah agenda di tanggal ini..." />
+            <button type="button" id="cal-agenda-add" class="s-btn s-btn-primary" style="padding:6px 12px;">+</button>
+          </div>
+        </section>
+
+        <!-- VIEW 4: DAFTAR TUGAS (INLINE) -->
+        <section id="view-todo" class="stage-view" aria-label="Daftar Tugas Harian">
+          <div class="inline-head">
+            <h2 class="inline-title">
+              <svg class="ico" viewBox="0 0 512 512" aria-hidden="true"><path d="M152.1 38.2c9.9 8.9 10.7 24 1.8 33.9l-72 80c-4.4 4.9-10.6 7.8-17.2 7.9s-12.9-2.4-17.6-7L7 113C-2.3 103.6-2.3 88.4 7 79s24.6-9.4 33.9 0l22.1 22.1 55.1-61.2c8.9-9.9 24-10.7 33.9-1.8zm0 160c9.9 8.9 10.7 24 1.8 33.9l-72 80c-4.4 4.9-10.6 7.8-17.2 7.9s-12.9-2.4-17.6-7L7 273c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l22.1 22.1 55.1-61.2c8.9-9.9 24-10.7 33.9-1.8zM224 96c0-17.7 14.3-32 32-32H480c17.7 0 32 14.3 32 32s-14.3 32-32 32H256c-17.7 0-32-14.3-32-32zm0 160c0-17.7 14.3-32 32-32H480c17.7 0 32 14.3 32 32s-14.3 32-32 32H256c-17.7 0-32-14.3-32-32zM160 416c0-17.7 14.3-32 32-32H480c17.7 0 32 14.3 32 32s-14.3 32-32 32H192c-17.7 0-32-14.3-32-32zM48 368a48 48 0 1 1 0 96 48 48 0 1 1 0-96z"/></svg>
+              Tugas
+            </h2>
+            <div class="inline-head-actions">
+              <span id="todo-count-label" style="font-size:10.5px;font-weight:700;color:var(--muted);"></span>
+              <button type="button" class="inline-pill" data-back>‹ Kembali</button>
+            </div>
+          </div>
+
+          <div class="s-row-add">
+            <input type="text" id="todo-input" class="s-input" placeholder="Tulis tugas baru lalu Enter..." />
+            <button type="button" id="todo-add" class="s-btn s-btn-primary" style="padding:6px 12px;">+</button>
+          </div>
+
+          <div id="todo-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+        </section>
+
+        <!-- VIEW 5: CATATAN / STICKY NOTES (INLINE) -->
+        <section id="view-note" class="stage-view" aria-label="Catatan Cepat">
+          <div class="inline-head">
+            <h2 class="inline-title">
+              <svg class="ico" viewBox="0 0 448 512" aria-hidden="true"><path d="M64 32C28.7 32 0 60.7 0 96V416c0 35.3 28.7 64 64 64H288V368c0-26.5 21.5-48 48-48H448V96c0-35.3-28.7-64-64-64H64zM448 352H402.7 336c-8.8 0-16 7.2-16 16v66.7V480l32-32 64-64 32-32z"/></svg>
+              Catatan
+            </h2>
+            <div class="inline-head-actions">
+              <button type="button" class="inline-pill primary" id="btn-add-note">+ Note</button>
+              <button type="button" class="inline-pill" data-back>‹ Kembali</button>
+            </div>
+          </div>
+
+          <div class="notes-stack" id="notes-grid"></div>
+        </section>
+      </main>
+
+      <!-- STICKY MENU BAR (TEPAT DI ATAS BATAS FRAME MASKOT: AGENDA, TUGAS, CATATAN) -->
+      <nav class="icon-bar" aria-label="Menu Cepat">
+        <button type="button" class="icon-action" id="btn-view-agenda" data-view="agenda">
+          <span class="lbl">Agenda</span>
+        </button>
+        <button type="button" class="icon-action" id="btn-view-todo" data-view="todo">
+          <span class="lbl">Tugas</span>
+          <span class="icon-badge" id="badge-todo" style="display:none;">0</span>
+        </button>
+        <button type="button" class="icon-action" id="btn-view-note" data-view="note">
+          <span class="lbl">Catatan</span>
+        </button>
+      </nav>
+
+      <!-- FOOTER: LEFT = SPEECH + UNIT (2 BARIS) + KREDIT · RIGHT = MASCOT -->
+      <footer class="panel-footer">
+        <div class="footer-left">
+          <div id="user-greeting">Hai, ASN Indragiri Hulu</div>
+          <div id="mascot-speech">“Semangat melayani hari ini!”</div>
+          <div class="footer-bottom">
+            <div class="unit-row">
+              <img id="unit-logo-img" class="unit-logo" style="display:none;" alt="Logo" />
+              <span class="unit-name" id="unit-name">Bagian Organisasi Setda</span>
+            </div>
+            <div class="footer-credit">Raynold - 2026</div>
+          </div>
+        </div>
+
+        <div class="mascot-box" id="mascot-hit" title="Klik maskot untuk menyapa">
+          <video id="mascot-vid-a" class="mascot-vid active" src="assets/mascot/idle.mp4" autoplay loop muted playsinline preload="auto"></video>
+          <video id="mascot-vid-b" class="mascot-vid" muted playsinline preload="none"></video>
+          <img id="mascot-img" class="mascot-img" alt="Maskot ASN" />
+        </div>
+      </footer>
+    </aside>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    window.__de_sidebar_width = 412;
+    (() => {
+      const STORE_KEY = 'deskengine_asn_berakhlak_v1';
+      const ASSET_BASE = 'assets';
+      const DEFAULT_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1v6v38dZvdgNwN2PLfcNXB5YIfgtcaOTU2pjhsADYJ2E/edit?gid=775858916#gid=775858916';
+
+      const BERAKHLAK = [
+        {
+          num: '01', val: 'Berorientasi Pelayanan',
+          points: ['Memahami dan memenuhi kebutuhan masyarakat', 'Ramah, cekatan, solutif, dan dapat diandalkan', 'Melakukan perbaikan tiada henti'],
+          speech: 'Setiap layanan yang tuntas berdampak nyata bagi masyarakat.'
+        },
+        {
+          num: '02', val: 'Akuntabel',
+          points: ['Melaksanakan tugas dengan jujur, bertanggung jawab, cermat, disiplin, dan berintegritas tinggi', 'Menggunakan kekayaan dan BMN secara bertanggung jawab, efektif, dan efisien', 'Tidak menyalahgunakan kewenangan jabatan'],
+          speech: 'Kerja cermat dan berintegritas bikin hati tenang & dipercaya.'
+        },
+        {
+          num: '03', val: 'Kompeten',
+          points: ['Meningkatkan kompetensi diri untuk menjawab tantangan yang selalu berubah', 'Membantu orang lain belajar', 'Melaksanakan tugas dengan kualitas terbaik'],
+          speech: 'Satu hal baru apa yang kamu pelajari hari ini?'
+        },
+        {
+          num: '04', val: 'Harmonis',
+          points: ['Menghargai setiap orang apa pun latar belakangnya', 'Suka menolong orang lain', 'Membangun lingkungan kerja yang kondusif'],
+          speech: 'Suasana kerja yang hangat bikin tugas berat terasa ringan.'
+        },
+        {
+          num: '05', val: 'Loyal',
+          points: ['Memegang teguh ideologi Pancasila, UUD 1945, setia kepada NKRI, serta pemerintahan yang sah', 'Menjaga nama baik sesama ASN, Pimpinan, Instansi, dan Negara', 'Menjaga rahasia jabatan dan negara'],
+          speech: 'Dedikasi tulus untuk kemajuan bangsa dan daerah.'
+        },
+        {
+          num: '06', val: 'Adaptif',
+          points: ['Cepat menyesuaikan diri menghadapi perubahan', 'Terus berinovasi dan mengembangkan kreativitas', 'Bertindak proaktif'],
+          speech: 'Manfaatkan inovasi digital biar kerja makin gesit!'
+        },
+        {
+          num: '07', val: 'Kolaboratif',
+          points: ['Memberi kesempatan kepada berbagai pihak untuk berkontribusi', 'Terbuka dalam bekerja sama untuk menghasilkan nilai tambah', 'Menggerakkan pemanfaatan berbagai sumber daya untuk tujuan bersama'],
+          speech: 'Sinergi lintas bidang selalu melahirkan hasil lebih kuat!'
+        }
+      ];
+
+      const HOLIDAYS_RI = {
+        '2026-01-01': 'Tahun Baru 2026', '2026-01-16': 'Isra Mikraj', '2026-02-17': 'Tahun Baru Imlek',
+        '2026-03-19': 'Hari Suci Nyepi', '2026-03-20': 'Idulfitri 1447 H', '2026-03-21': 'Idulfitri 1447 H',
+        '2026-04-03': 'Wafat Yesus Kristus', '2026-05-01': 'Hari Buruh', '2026-05-14': 'Kenaikan Yesus Kristus',
+        '2026-05-27': 'Iduladha 1447 H', '2026-05-31': 'Hari Raya Waisak', '2026-06-01': 'Hari Lahir Pancasila',
+        '2026-06-16': 'Tahun Baru Islam', '2026-08-17': 'Hari Kemerdekaan RI', '2026-08-25': 'Maulid Nabi',
+        '2026-12-25': 'Hari Raya Natal', '2026-12-26': 'Cuti Bersama Natal',
+        '2027-01-01': 'Tahun Baru 2027', '2027-05-01': 'Hari Buruh', '2027-06-01': 'Hari Lahir Pancasila',
+        '2027-08-17': 'Hari Kemerdekaan RI', '2027-12-25': 'Hari Raya Natal'
+      };
+
+      const defaultState = () => ({
+        profil: {
+          nama: 'ASN Indragiri Hulu',
+          unit: 'Bagian Organisasi Setda',
+          logoDataUrl: '',
+          sheetUrl: DEFAULT_SHEET_URL,
+          sidebarAccent: 'merah',
+          avatar: 'pria'
+        },
+        todos: [
+          { id: 't1', text: 'Cek disposisi surat masuk & agenda hari ini', done: false },
+          { id: 't2', text: 'Susun draf laporan capaian triwulan', done: false }
+        ],
+        notes: [
+          { id: 'n1', color: 'cream', title: 'PRIORITAS', body: 'Catatan cepat rapat, nomor surat, atau tindak lanjut OPD.' },
+          { id: 'n2', color: 'sage', title: 'IDE & INOVASI', body: 'Tulis ide kecil yang bikin kerja harian makin ringan.' }
+        ],
+        agendas: {},
+        sheetAgendas: {}
+      });
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORE_KEY);
+          if (!raw) return defaultState();
+          const p = JSON.parse(raw);
+          const mergedProfil = { ...defaultState().profil, ...(p.profil || {}) };
+          if (!mergedProfil.sheetUrl) mergedProfil.sheetUrl = DEFAULT_SHEET_URL;
+          if (!mergedProfil.sidebarAccent) mergedProfil.sidebarAccent = 'merah';
+          if (!mergedProfil.avatar) mergedProfil.avatar = 'pria';
+          return { ...defaultState(), ...p, profil: mergedProfil };
+        } catch { return defaultState(); }
+      }
+
+      let state = loadState();
+      const saveState = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {} };
+
+      const $ = (id) => document.getElementById(id);
+      const pad = (n) => String(n).padStart(2, '0');
+      const dateKey = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+      const todayKey = () => dateKey(new Date());
+      const escapeHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+      }
+
+      /* =================================================================
+         STAGE VIEW SWITCHER (100% INLINE DI CONTAINER UTAMA)
+         ================================================================= */
+      const VIEWS = ['berakhlak', 'settings', 'agenda', 'todo', 'note'];
+      let activeStageView = 'berakhlak';
+
+      function setStageView(name) {
+        activeStageView = name;
+        VIEWS.forEach(v => {
+          const el = $(`view-${v}`);
+          if (el) el.classList.toggle('active', v === name);
+        });
+        $('btn-open-profil').classList.toggle('active', name === 'settings');
+        document.querySelectorAll('.icon-bar .icon-action[data-view]').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.view === name);
+        });
+        $('main-stage').scrollTop = 0;
+      }
+
+      function toggleStageView(name, onOpen) {
+        if (activeStageView === name) {
+          setStageView('berakhlak');
+          return;
+        }
+        if (onOpen) onOpen();
+        setStageView(name);
+      }
+
+      document.querySelectorAll('[data-back]').forEach(btn => {
+        btn.addEventListener('click', () => setStageView('berakhlak'));
+      });
+
+      /* =================================================================
+         CLOCK + 30-MINUTE BERAKHLAK ROTATION
+         ================================================================= */
+      const DAYS_ID = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+      const MONTHS_ID = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+      let speechLocked = false;
+      let manualOffset = 0;
+      let lastSlot = Math.floor((new Date().getHours() * 60 + new Date().getMinutes()) / 30);
+      let renderedIdx = -1;
+
+      function currentSlot() {
+        const d = new Date();
+        return Math.floor((d.getHours() * 60 + d.getMinutes()) / 30);
+      }
+      function currentBerakhlakIdx() {
+        const s = currentSlot();
+        if (s !== lastSlot) { lastSlot = s; manualOffset = 0; }
+        return ((s + manualOffset) % 7 + 7) % 7;
+      }
+
+      let spotIdx = 0;
+      let valSwapTimer = null;
+
+      function applyPointSpotlight() {
+        const lis = $('val-points').querySelectorAll('li');
+        if (!lis.length) return;
+        lis.forEach((li, i) => li.classList.toggle('pt-spot', i === spotIdx));
+      }
+
+      function renderClockAndBerakhlak(forceAnim = false) {
+        const now = new Date();
+        $('clock-time').textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+        $('clock-date').textContent = `${DAYS_ID[now.getDay()]}, ${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()}`;
+
+        const elapsedSec = (now.getMinutes() % 30) * 60 + now.getSeconds();
+        const minsLeft = Math.max(1, 30 - (now.getMinutes() % 30));
+        const pct = Math.min(100, Math.max(2, (elapsedSec / 1800) * 100));
+        const isSoon = minsLeft <= 5;
+        $('val-timer').textContent = `${minsLeft}m`;
+        $('val-timer').classList.toggle('soon', isSoon);
+        $('val-progress').classList.toggle('soon', isSoon);
+        $('val-progress-fill').style.width = `${pct.toFixed(1)}%`;
+
+        const idx = currentBerakhlakIdx();
+        const item = BERAKHLAK[idx];
+        if (idx !== renderedIdx || forceAnim) {
+          const isInitial = renderedIdx === -1;
+          renderedIdx = idx;
+          spotIdx = 0;
+          const commitVal = () => {
+            $('val-num').textContent = item.num;
+            const titleEl = $('val-title');
+            const ptsEl = $('val-points');
+            titleEl.classList.remove('leaving', 'anim-val');
+            ptsEl.classList.remove('leaving');
+            titleEl.textContent = item.val;
+            void titleEl.offsetWidth;
+            titleEl.classList.add('anim-val');
+
+            ptsEl.innerHTML = item.points.map((pt, i) => `
+              <li class="anim-pt" style="animation-delay:${i * 80}ms">
+                <span class="pt-check">✓</span>
+                <span>${escapeHtml(pt)}</span>
+              </li>
+            `).join('');
+            setTimeout(applyPointSpotlight, 520);
+          };
+
+          clearTimeout(valSwapTimer);
+          if (isInitial) {
+            commitVal();
+          } else {
+            $('val-title').classList.add('leaving');
+            $('val-points').classList.add('leaving');
+            valSwapTimer = setTimeout(commitVal, 165);
+          }
+        }
+        if (!speechLocked) $('mascot-speech').textContent = `“${item.speech}”`;
+      }
+
+      $('btn-prev-val').addEventListener('click', () => { manualOffset--; renderClockAndBerakhlak(true); });
+      $('btn-next-val').addEventListener('click', () => { manualOffset++; renderClockAndBerakhlak(true); });
+      renderClockAndBerakhlak(true);
+      setInterval(() => renderClockAndBerakhlak(false), 10000);
+      setInterval(() => {
+        if (enginePaused || activeStageView !== 'berakhlak') return;
+        const lis = $('val-points').querySelectorAll('li');
+        if (!lis.length) return;
+        spotIdx = (spotIdx + 1) % lis.length;
+        applyPointSpotlight();
+      }, 7000);
+
+      /* =================================================================
+         MASCOT VIDEO ENGINE (DUAL-VIDEO ANTI-FLICKER + TONE MATCHED)
+         ================================================================= */
+      let activeVid = $('mascot-vid-a');
+      let standbyVid = $('mascot-vid-b');
+      let enginePaused = false;
+      let mascotResetTimer = null;
+      let idleCycleTimer = null;
+      let currentClip = 'idle';
+      let switchToken = 0;
+
+      const CLIP_TRANSFORM = { wave: 'translateY(3px) scale(1.038)', jempol: 'translateY(2.5px) scale(1.024)' };
+      const BASE_FILTER = 'brightness(1.07) contrast(1.07) saturate(1.04)';
+      const CLIP_FILTER = {
+        wave: 'brightness(1.14) contrast(1.06) saturate(1.12)',
+        writing: 'brightness(1.09) contrast(1.07) saturate(1.06)',
+        jempol: 'brightness(1.08) contrast(1.06) saturate(1.04)'
+      };
+
+      function videoSrcFor(avatar, clip) {
+        if (avatar === 'hijab' || avatar === 'cewek') {
+          const supported = ['idle', 'wave', 'jempol'];
+          const c = supported.includes(clip) ? clip : 'idle';
+          return `${ASSET_BASE}/mascot/${avatar}_${c}.mp4`;
+        }
+        return `${ASSET_BASE}/mascot/${clip}.mp4`;
+      }
+
+      function ensureVideoPlays() {
+        if (enginePaused) return;
+        activeVid.muted = true;
+        activeVid.play().catch(() => {});
+      }
+      activeVid.addEventListener('loadeddata', ensureVideoPlays);
+      activeVid.addEventListener('canplay', ensureVideoPlays);
+
+      function crossfadeToClip(clip) {
+        if (enginePaused) return;
+        const av = state.profil.avatar || 'pria';
+        const tok = ++switchToken;
+        standbyVid.pause();
+        standbyVid.classList.remove('active', 'under');
+        standbyVid.muted = true;
+        standbyVid.loop = (clip === 'idle');
+        standbyVid.style.transform = av === 'pria' ? (CLIP_TRANSFORM[clip] || 'none') : 'none';
+        standbyVid.style.filter = av === 'pria' ? (CLIP_FILTER[clip] || BASE_FILTER) : BASE_FILTER;
+        standbyVid.src = videoSrcFor(av, clip);
+        standbyVid.load();
+
+        const reveal = () => {
+          if (tok !== switchToken || enginePaused) return;
+          const prev = activeVid, next = standbyVid;
+          // Pertahankan video lama 100% opaque di bawah agar tidak ada celah/kilatan putih saat crossfade
+          prev.classList.remove('active');
+          prev.classList.add('under');
+          void next.offsetWidth;
+          next.classList.add('active');
+          activeVid = next; standbyVid = prev;
+          setTimeout(() => {
+            if (standbyVid === prev) {
+              prev.classList.remove('under');
+              prev.pause();
+              prev.removeAttribute('src');
+              prev.load();
+            }
+          }, 340);
+        };
+
+        const commit = () => {
+          if (tok !== switchToken || enginePaused) return;
+          if (typeof standbyVid.requestVideoFrameCallback === 'function') {
+            standbyVid.requestVideoFrameCallback(() => reveal());
+          } else {
+            requestAnimationFrame(() => requestAnimationFrame(reveal));
+          }
+        };
+        standbyVid.addEventListener('playing', commit, { once: true });
+        standbyVid.play().catch(() => {});
+      }
+
+      function playMascot(clip, speechText, ms = 4200) {
+        currentClip = clip;
+        if (speechText) { speechLocked = true; $('mascot-speech').textContent = `“${speechText}”`; }
+        clearTimeout(mascotResetTimer);
+        const av = state.profil.avatar || 'pria';
+        const effectiveMs = (av === 'hijab' && (clip === 'wave' || clip === 'jempol')) ? 5100
+          : (av === 'cewek' && (clip === 'wave' || clip === 'jempol')) ? 6600 : ms;
+        crossfadeToClip(clip);
+        if (clip !== 'idle') {
+          mascotResetTimer = setTimeout(() => {
+            currentClip = 'idle';
+            speechLocked = false;
+            renderClockAndBerakhlak(false);
+            crossfadeToClip('idle');
+          }, effectiveMs);
+        }
+      }
+
+      $('mascot-hit').addEventListener('click', () => {
+        const pool = [
+          { clip: 'wave', msg: `Halo ${state.profil.nama}! Tetap semangat hari ini ya 👋`, ms: 2700 },
+          { clip: 'glasses', msg: 'Fokus bereskan satu per satu tugas hari ini — pasti tuntas!', ms: 4200 },
+          { clip: 'jempol', msg: 'Mantap! Terus pertahankan semangat terbaikmu 👍', ms: 4000 }
+        ];
+        const p = pool[Math.floor(Math.random() * pool.length)];
+        playMascot(p.clip, p.msg, p.ms);
+      });
+
+      function scheduleIdle() {
+        clearTimeout(idleCycleTimer);
+        idleCycleTimer = setTimeout(() => {
+          if (!enginePaused && currentClip === 'idle' && !speechLocked) {
+            const h = new Date().getHours();
+            const pool = [
+              { clip: 'glasses', msg: null, ms: 4400 },
+              { clip: 'foot_tap', msg: null, ms: 4400 },
+              { clip: 'wave', msg: null, ms: 2700 }
+            ];
+            if (h === 12) pool.push({ clip: 'lapar', msg: 'Waktunya makan siang — jangan lupa isi tenaga ya 🍛', ms: 4600 });
+            if (h >= 16 && h <= 17) pool.push({ clip: 'lelah', msg: 'Peregangan sebentar yuk biar mata tetap segar 🌿', ms: 4600 });
+            const p = pool[Math.floor(Math.random() * pool.length)];
+            playMascot(p.clip, p.msg, p.ms);
+          }
+          scheduleIdle();
+        }, 20000 + Math.floor(Math.random() * 12000));
+      }
+      setTimeout(ensureVideoPlays, 250);
+      scheduleIdle();
+
+      window.addEventListener('deskengine:pause', (e) => {
+        enginePaused = !!e.detail;
+        $('sidebar-panel').classList.toggle('is-paused', enginePaused);
+        if (enginePaused) { activeVid.pause(); standbyVid.pause(); }
+        else ensureVideoPlays();
+      });
+
+      /* =================================================================
+         PANEL APPEARANCE & PROFIL META
+         ================================================================= */
+      function renderPanelMeta() {
+        const accent = state.profil.sidebarAccent || 'merah';
+        $('sidebar-panel').className = `accent-${accent}${enginePaused ? ' is-paused' : ''}`;
+
+        const av = state.profil.avatar || 'pria';
+        const mbox = $('mascot-hit');
+        mbox.classList.remove('is-static');
+        const wantIdle = videoSrcFor(av, 'idle');
+        if (!activeVid.getAttribute('src') || !activeVid.getAttribute('src').endsWith(wantIdle)) {
+          crossfadeToClip('idle');
+        } else {
+          ensureVideoPlays();
+        }
+
+        const nama = (state.profil.nama || 'ASN BerAKHLAK').trim();
+        const greetEl = $('user-greeting');
+        if (greetEl) greetEl.textContent = `Hai, ${nama}`;
+
+        $('unit-name').textContent = state.profil.unit || 'Bagian Organisasi Setda';
+        const img = $('unit-logo-img');
+        if (state.profil.logoDataUrl) { img.src = state.profil.logoDataUrl; img.style.display = 'block'; }
+        else img.style.display = 'none';
+
+        const activeTodos = state.todos.filter(t => !t.done).length;
+        const b = $('badge-todo');
+        b.textContent = activeTodos;
+        b.style.display = activeTodos > 0 ? 'inline-flex' : 'none';
+        const tc = $('todo-count-label');
+        if (tc) tc.textContent = activeTodos > 0 ? `${activeTodos} aktif` : 'Semua selesai';
+      }
+
+      /* =================================================================
+         VIEW 2: INLINE PENGATURAN
+         ================================================================= */
+      function syncSegButtons() {
+        const ac = state.profil.sidebarAccent || 'merah';
+        const av = state.profil.avatar || 'pria';
+        document.querySelectorAll('#seg-accent .s-seg-btn').forEach(b => b.classList.toggle('active', b.dataset.val === ac));
+        document.querySelectorAll('#seg-avatar .s-seg-btn').forEach(b => b.classList.toggle('active', b.dataset.val === av));
+      }
+      document.querySelectorAll('#seg-accent .s-seg-btn').forEach(b => b.addEventListener('click', () => {
+        state.profil.sidebarAccent = b.dataset.val;
+        saveState(); syncSegButtons(); renderPanelMeta();
+      }));
+      document.querySelectorAll('#seg-avatar .s-seg-btn').forEach(b => b.addEventListener('click', () => {
+        state.profil.avatar = b.dataset.val;
+        saveState(); syncSegButtons(); renderPanelMeta();
+      }));
+
+      $('btn-open-profil').addEventListener('click', () => {
+        toggleStageView('settings', () => {
+          syncSegButtons();
+          $('prof-nama').value = state.profil.nama || '';
+          $('prof-unit').value = state.profil.unit || '';
+          $('prof-sheet-url').value = state.profil.sheetUrl || DEFAULT_SHEET_URL;
+        });
+      });
+
+      $('prof-logo').addEventListener('change', (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => { state.profil.logoDataUrl = r.result; saveState(); renderPanelMeta(); showToast('Logo diperbarui'); };
+        r.readAsDataURL(f);
+      });
+
+      $('form-profil').addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.profil.nama = $('prof-nama').value.trim() || 'ASN BerAKHLAK';
+        state.profil.unit = $('prof-unit').value.trim() || 'Unit Kerja';
+        state.profil.sheetUrl = $('prof-sheet-url').value.trim() || DEFAULT_SHEET_URL;
+        saveState(); renderPanelMeta();
+        syncGoogleSheet(state.profil.sheetUrl, false);
+        setStageView('berakhlak');
+        showToast('Pengaturan disimpan');
+      });
+
+      $('btn-export-json').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+        a.download = `deskengine-asn-backup-${todayKey()}.json`; a.click(); URL.revokeObjectURL(a.href);
+        showToast('Backup JSON diunduh');
+      });
+
+      $('input-import-json').addEventListener('change', (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try {
+            const d = JSON.parse(r.result);
+            state = { ...defaultState(), ...d, profil: { ...defaultState().profil, ...(d.profil || {}) } };
+            saveState(); renderPanelMeta(); renderClockAndBerakhlak(true); setStageView('berakhlak');
+            showToast('Data berhasil diimpor!');
+          } catch { showToast('File JSON tidak valid'); }
+        };
+        r.readAsText(f);
+      });
+
+      /* =================================================================
+         VIEW 3: INLINE KALENDER & AGENDA UPACARA (GViz JSONP)
+         ================================================================= */
+      let calView = new Date();
+      let calSelected = todayKey();
+
+      function renderCalendar() {
+        const y = calView.getFullYear(), m = calView.getMonth();
+        $('cal-month-label').textContent = `${MONTHS_ID[m]} ${y}`;
+        const firstDay = new Date(y, m, 1);
+        const startOffset = (firstDay.getDay() + 6) % 7;
+        const daysInMonth = new Date(y, m + 1, 0).getDate();
+        const prevDays = new Date(y, m, 0).getDate();
+        const tKey = todayKey();
+
+        let html = ['Sen','Sel','Rab','Kam','Jum','Sab','Min']
+          .map((d, i) => `<div class="cal-dow ${i === 6 ? 'sun' : ''}">${d}</div>`).join('');
+        const cells = Math.ceil((startOffset + daysInMonth) / 7) * 7;
+        for (let i = 0; i < cells; i++) {
+          let d, other = false;
+          if (i < startOffset) { d = new Date(y, m - 1, prevDays - startOffset + i + 1); other = true; }
+          else if (i >= startOffset + daysInMonth) { d = new Date(y, m + 1, i - startOffset - daysInMonth + 1); other = true; }
+          else d = new Date(y, m, i - startOffset + 1);
+          const k = dateKey(d);
+          const cls = [
+            'cal-day', other ? 'other' : '', HOLIDAYS_RI[k] ? 'holiday' : '', d.getDay() === 0 ? 'sunday' : '',
+            k === tKey ? 'today' : '', k === calSelected ? 'selected' : '',
+            (state.agendas[k] || []).length ? 'has-event' : '',
+            ((state.sheetAgendas && state.sheetAgendas[k]) || []).length ? 'has-sheet' : ''
+          ].filter(Boolean).join(' ');
+          html += `<button type="button" class="${cls}" data-date="${k}">${d.getDate()}</button>`;
+        }
+        $('cal-grid').innerHTML = html;
+        $('cal-grid').querySelectorAll('.cal-day').forEach(b => b.addEventListener('click', () => {
+          calSelected = b.dataset.date; renderCalendar();
+        }));
+
+        const [yy, mm, dd] = calSelected.split('-');
+        $('cal-sel-label').textContent = `Agenda ${Number(dd)} ${MONTHS_ID[Number(mm) - 1]} ${yy}`;
+        $('cal-hol-label').innerHTML = HOLIDAYS_RI[calSelected]
+          ? `<svg class="ico ico-sm" viewBox="0 0 512 512" aria-hidden="true" style="margin-right:3px;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zm0-384c13.3 0 24 10.7 24 24V264c0 13.3-10.7 24-24 24s-24-10.7-24-24V152c0-13.3 10.7-24 24-24zM224 352a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z"/></svg>${escapeHtml(HOLIDAYS_RI[calSelected])}`
+          : '';
+
+        const sheetItems = (state.sheetAgendas && state.sheetAgendas[calSelected]) || [];
+        const localItems = state.agendas[calSelected] || [];
+        const box = $('cal-agenda-list');
+        if (!sheetItems.length && !localItems.length) {
+          box.innerHTML = `<div style="font-size:11.5px;color:var(--muted);padding:4px 2px;">Belum ada agenda pada tanggal ini.</div>`;
+          return;
+        }
+        const sHtml = sheetItems.map(ev => {
+          const pts = (String(ev.text || '').match(/[^()]+?\([^)]+\)/g) || [ev.text]).map(x => `<div>• ${escapeHtml(x.trim())}</div>`).join('');
+          return `
+            <div class="agenda-card upacara">
+              <div style="flex:1;line-height:1.42;">
+                <div style="font-weight:800;color:var(--upacara-title);margin-bottom:3px;display:flex;align-items:center;gap:5px;"><svg class="ico ico-sm" viewBox="0 0 384 512" aria-hidden="true"><path d="M173.8 5.5c11-7.3 25.4-7.3 36.4 0L228 17.2c6 3.9 13 5.8 20.1 5.4l21.3-1.3c13.2-.8 25.6 6.4 31.5 18.2l9.6 19.1c3.2 6.4 8.4 11.5 14.7 14.7L344.5 83c11.8 5.9 19 18.3 18.2 31.5l-1.3 21.3c-.4 7.1 1.5 14.2 5.4 20.1l11.8 17.8c7.3 11 7.3 25.4 0 36.4L366.8 228c-3.9 6-5.8 13-5.4 20.1l1.3 21.3c.8 13.2-6.4 25.6-18.2 31.5l-19.1 9.6c-6.4 3.2-11.5 8.4-14.7 14.7L301 344.5c-5.9 11.8-18.3 19-31.5 18.2l-21.3-1.3c-7.1-.4-14.2 1.5-20.1 5.4l-17.8 11.8c-11 7.3-25.4 7.3-36.4 0L156 366.8c-6-3.9-13-5.8-20.1-5.4l-21.3 1.3c-13.2 .8-25.6-6.4-31.5-18.2l-9.6-19.1c-3.2-6.4-8.4-11.5-14.7-14.7L39.5 301c-11.8-5.9-19-18.3-18.2-31.5l1.3-21.3c.4-7.1-1.5-14.2-5.4-20.1L5.5 210.2c-7.3-11-7.3-25.4 0-36.4L17.2 156c3.9-6 5.8-13 5.4-20.1l-1.3-21.3c-.8-13.2 6.4-25.6 18.2-31.5l19.1-9.6C65 70.2 70.2 65 73.4 58.6L83 39.5c5.9-11.8 18.3-19 31.5-18.2l21.3 1.3c7.1 .4 14.2-1.5 20.1-5.4L173.8 5.5zM272 192a80 80 0 1 0 -160 0 80 80 0 1 0 160 0zM1.3 441.8L44.4 339.3c.2 .1 .3 .2 .4 .4l9.6 19.1c11.7 23.2 36 37.3 62 35.8l21.3-1.3c.2 0 .5 0 .7 .2l17.8 11.8c5.1 3.3 10.5 5.9 16.1 7.7l-37.6 89.3c-2.3 5.5-7.4 9.2-13.3 9.7s-11.6-2.2-14.8-7.2L74.4 455.5l-56.1 8.3c-5.7 .8-11.4-1.5-15-6s-4.3-10.7-2.1-16zm248 60.4L211.7 413c5.6-1.8 11-4.3 16.1-7.7l17.8-11.8c.2-.1 .4-.2 .7-.2l21.3 1.3c26 1.5 50.3-12.6 62-35.8l9.6-19.1c.1-.2 .2-.3 .4-.4l43.2 102.5c2.2 5.3 1.4 11.4-2.1 16s-9.3 6.9-15 6l-56.1-8.3-32.2 49.2c-3.2 5-8.9 7.7-14.8 7.2s-11-4.3-13.3-9.7z"/></svg>Agenda Upacara</div>
+                ${pts}
+                ${ev.pelaksana ? `<div style="margin-top:4px;font-size:10.5px;color:var(--muted);"><strong>Pelaksana:</strong> ${escapeHtml(ev.pelaksana)}</div>` : ''}
+                ${ev.inspektur ? `<div style="font-size:10.5px;color:var(--muted);"><strong>Inspektur:</strong> ${escapeHtml(ev.inspektur)}</div>` : ''}
+                ${ev.padus ? `<div style="font-size:10.5px;color:var(--muted);"><strong>Paduan Suara:</strong> ${escapeHtml(ev.padus)}</div>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+        const lHtml = localItems.map(ev => `
+          <div class="agenda-card">
+            <span style="flex:1;word-break:break-word;">• ${escapeHtml(ev.text)}</span>
+            <button type="button" class="agenda-del" data-del-ag="${ev.id}" aria-label="Hapus">×</button>
+          </div>
+        `).join('');
+        box.innerHTML = sHtml + lHtml;
+        box.querySelectorAll('[data-del-ag]').forEach(b => b.addEventListener('click', () => {
+          state.agendas[calSelected] = (state.agendas[calSelected] || []).filter(x => x.id !== b.dataset.delAg);
+          saveState(); renderCalendar();
+        }));
+      }
+
+      function addAgenda() {
+        const txt = $('cal-agenda-input').value.trim();
+        if (!txt) return;
+        state.agendas[calSelected] = state.agendas[calSelected] || [];
+        state.agendas[calSelected].push({ id: 'a' + Date.now(), text: txt });
+        $('cal-agenda-input').value = '';
+        saveState(); renderCalendar(); showToast('Agenda ditambahkan');
+      }
+      $('cal-prev').addEventListener('click', () => { calView.setMonth(calView.getMonth() - 1); renderCalendar(); });
+      $('cal-next').addEventListener('click', () => { calView.setMonth(calView.getMonth() + 1); renderCalendar(); });
+      $('cal-today').addEventListener('click', () => { calView = new Date(); calSelected = todayKey(); renderCalendar(); });
+      $('cal-agenda-add').addEventListener('click', addAgenda);
+      $('cal-agenda-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') addAgenda(); });
+      $('btn-view-agenda').addEventListener('click', () => toggleStageView('agenda', renderCalendar));
+
+      function normalizeDateKey(raw, hintText = '') {
+        const s = String(raw || '').trim();
+        const idMonths = ['januari','februari','maret','april','mei','juni','juli','agustus','september','oktober','november','desember'];
+        const hNorm = String(hintText || '').toLowerCase().replace(/nopember/g, 'november').replace(/pebruari/g, 'februari');
+        let hinted = 0;
+        for (let i = 0; i < 12; i++) if (hNorm.includes(idMonths[i])) { hinted = i + 1; break; }
+
+        let m = s.match(/^Date\((\d{4}),(\d{1,2}),(\d{1,2})\)$/);
+        if (m) {
+          const y = Number(m[1]), mo = Number(m[2]) + 1, d = Number(m[3]);
+          if (mo <= 12 && d <= 12 && hinted && hinted === d && hinted !== mo) return `${y}-${pad(d)}-${pad(mo)}`;
+          return `${y}-${pad(mo)}-${pad(d)}`;
+        }
+        m = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/);
+        if (m) return `${m[1]}-${pad(m[2])}-${pad(m[3])}`;
+        m = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/);
+        if (!m) return null;
+        const a = Number(m[1]), b = Number(m[2]), y = Number(m[3]);
+        if (a > 12) return `${y}-${pad(b)}-${pad(a)}`;
+        if (b > 12) return `${y}-${pad(a)}-${pad(b)}`;
+        if (hinted && hinted === b && hinted !== a) return `${y}-${pad(b)}-${pad(a)}`;
+        return `${y}-${pad(a)}-${pad(b)}`;
+      }
+
+      function syncGoogleSheet(rawUrl, notify = false) {
+        const m = String(rawUrl || '').match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+        if (!m) return;
+        const gid = (String(rawUrl).match(/gid=(\d+)/) || [])[1] || '0';
+        const cb = '__deSbCb_' + Date.now();
+        const sc = document.createElement('script');
+        window[cb] = (resp) => {
+          delete window[cb]; sc.remove();
+          try {
+            const tbl = resp.table;
+            const hdr = tbl.cols.map(c => String(c.label || c.id || '').toLowerCase().trim());
+            const iDate = Math.max(0, hdr.findIndex(h => /tgl|tanggal|date/.test(h)));
+            const iKet = hdr.findIndex(h => /keterangan|agenda|upacara|kegiatan|acara|judul/.test(h));
+            const iPel = hdr.findIndex(h => /pelaksana/.test(h));
+            const iInsp = hdr.findIndex(h => /inspektur/.test(h));
+            const iPadus = hdr.findIndex(h => /paduan/.test(h));
+            const clean = (v) => String(v || '').replace(/\s+/g, ' ').trim();
+            const map = {}; let cnt = 0;
+            for (const r of tbl.rows) {
+              const cells = (r.c || []).map(c => (c && (c.v != null ? c.v : c.f)) || '');
+              const ket = iKet >= 0 ? clean(cells[iKet]) : clean(cells[1]);
+              const dk = normalizeDateKey(cells[iDate], ket);
+              if (!dk || !ket) continue;
+              map[dk] = map[dk] || [];
+              map[dk].push({ text: ket, pelaksana: iPel >= 0 ? clean(cells[iPel]) : '', inspektur: iInsp >= 0 ? clean(cells[iInsp]) : '', padus: iPadus >= 0 ? clean(cells[iPadus]) : '' });
+              cnt++;
+            }
+            state.sheetAgendas = map; saveState(); renderCalendar();
+            if (notify) showToast(`Tersinkron ${cnt} agenda upacara!`);
+          } catch { if (notify) showToast('Gagal membaca Google Sheet'); }
+        };
+        sc.onerror = () => { delete window[cb]; sc.remove(); if (notify) showToast('Gagal sync Google Sheet'); };
+        sc.src = `https://docs.google.com/spreadsheets/d/${m[1]}/gviz/tq?tqx=out:json;responseHandler:${cb}&gid=${gid}`;
+        document.head.appendChild(sc);
+      }
+      $('btn-sync-sheet-now').addEventListener('click', () => syncGoogleSheet(state.profil.sheetUrl, true));
+
+      /* =================================================================
+         VIEW 4: INLINE DAFTAR TUGAS
+         ================================================================= */
+      function renderTodos() {
+        const box = $('todo-list');
+        if (!state.todos.length) {
+          box.innerHTML = `<div style="font-size:11.5px;color:var(--muted);text-align:center;padding:18px 0;">Belum ada tugas.</div>`;
+        } else {
+          box.innerHTML = state.todos.map(t => `
+            <div class="todo-item ${t.done ? 'done' : ''}">
+              <button type="button" class="todo-chk" data-tg="${t.id}">${t.done ? '✓' : ''}</button>
+              <span class="todo-txt">${escapeHtml(t.text)}</span>
+              <button type="button" class="agenda-del" data-del="${t.id}" aria-label="Hapus">×</button>
+            </div>
+          `).join('');
+          box.querySelectorAll('[data-tg]').forEach(b => b.addEventListener('click', () => {
+            const it = state.todos.find(x => x.id === b.dataset.tg);
+            if (!it) return;
+            it.done = !it.done; saveState(); renderTodos(); renderPanelMeta();
+            if (it.done) playMascot('jempol', `Keren! Tugas “${it.text}” selesai 👍`, 3800);
+          }));
+          box.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => {
+            state.todos = state.todos.filter(x => x.id !== b.dataset.del);
+            saveState(); renderTodos(); renderPanelMeta();
+          }));
+        }
+        renderPanelMeta();
+      }
+      function addTodo() {
+        const txt = $('todo-input').value.trim();
+        if (!txt) return;
+        state.todos.unshift({ id: 't' + Date.now(), text: txt, done: false });
+        $('todo-input').value = '';
+        saveState(); renderTodos();
+      }
+      $('todo-add').addEventListener('click', addTodo);
+      $('todo-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') addTodo(); });
+      $('btn-view-todo').addEventListener('click', () => toggleStageView('todo', () => {
+        renderTodos();
+        setTimeout(() => $('todo-input').focus(), 40);
+      }));
+
+      /* =================================================================
+         VIEW 5: INLINE CATATAN (STICKY NOTES)
+         ================================================================= */
+      const NOTE_COLORS = ['cream', 'sage', 'peach', 'sky'];
+      function renderNotes() {
+        const g = $('notes-grid');
+        if (!state.notes.length) {
+          g.innerHTML = `<div style="text-align:center;font-size:11.5px;color:var(--muted);padding:20px 0;">Belum ada catatan. Klik + Note untuk menambah.</div>`;
+          return;
+        }
+        g.innerHTML = state.notes.map(n => `
+          <div class="note-card ${n.color || 'cream'}" data-nid="${n.id}">
+            <div class="note-head">
+              <input class="note-title" value="${escapeHtml(n.title)}" placeholder="Judul..." />
+              <button type="button" class="agenda-del" data-dn="${n.id}" aria-label="Hapus">×</button>
+            </div>
+            <textarea class="note-body scroller" placeholder="Tulis catatan...">${escapeHtml(n.body)}</textarea>
+          </div>
+        `).join('');
+        g.querySelectorAll('.note-card').forEach(c => {
+          const note = state.notes.find(x => x.id === c.dataset.nid);
+          if (!note) return;
+          c.querySelector('.note-title').addEventListener('input', (e) => { note.title = e.target.value; saveState(); });
+          c.querySelector('.note-body').addEventListener('input', (e) => { note.body = e.target.value; saveState(); });
+          c.querySelector('[data-dn]').addEventListener('click', () => {
+            state.notes = state.notes.filter(x => x.id !== note.id); saveState(); renderNotes();
+          });
+        });
+      }
+      $('btn-add-note').addEventListener('click', () => {
+        state.notes.unshift({ id: 'n' + Date.now(), color: NOTE_COLORS[state.notes.length % 4], title: 'CATATAN BARU', body: '' });
+        saveState(); renderNotes();
+      });
+      $('btn-view-note').addEventListener('click', () => toggleStageView('note', renderNotes));
+
+      renderPanelMeta();
+      if (state.profil.sheetUrl) syncGoogleSheet(state.profil.sheetUrl, false);
+
+      /* =================================================================
+         REALISTIC TOP-DOWN KOI POND & FLOATING LOTUS LEAVES (ADAPTIVE HEIGHT)
+         ================================================================= */
+      (() => {
+        const wrap = $('koi-pond-wrap');
+        const cv = $('koi-pond-canvas');
+        if (!wrap || !cv) return;
+        const ctx = cv.getContext('2d');
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        let W = 304, H = 140;
+
+        function resizePond() {
+          const r = wrap.getBoundingClientRect();
+          if (r.width < 20 || r.height < 20) return;
+          W = r.width;
+          H = r.height;
+          cv.width = Math.round(W * dpr);
+          cv.height = Math.round(H * dpr);
+        }
+        resizePond();
+        if (typeof ResizeObserver !== 'undefined') {
+          new ResizeObserver(() => resizePond()).observe(wrap);
+        }
+        window.addEventListener('resize', resizePond);
+
+        function makeKoi(rx, ry, ang, scale, type) {
+          const x = W * rx, y = H * ry;
+          const segs = Array.from({ length: 14 }, (_, i) => ({
+            x: x - Math.cos(ang) * i * 3.6 * scale,
+            y: y - Math.sin(ang) * i * 3.6 * scale
+          }));
+          return {
+            x, y, ang, scale, type,
+            baseSpeed: (0.58 + Math.random() * 0.16) * scale,
+            phase: Math.random() * Math.PI * 2,
+            turnBias: (Math.random() - 0.5) * 0.015,
+            segs
+          };
+        }
+
+        const kois = [
+          makeKoi(0.32, 0.52, 0.25, 0.96, 'kohaku'),   // Merah-Putih klasik
+          makeKoi(0.72, 0.65, 3.35, 0.80, 'sanke'),    // Putih-Merah-Hitam elegan
+          makeKoi(0.55, 0.30, 1.95, 0.68, 'ogon')      // Emas-Krem lembut (Yamabuki)
+        ];
+
+        const ripples = [];
+        const pellets = [];
+
+        wrap.addEventListener('click', (e) => {
+          const r = wrap.getBoundingClientRect();
+          const x = e.clientX - r.left, y = e.clientY - r.top;
+          ripples.push({ x, y, r: 3, maxR: 46, a: 0.72 });
+          ripples.push({ x, y, r: 0.5, maxR: 30, a: 0.50 });
+          if (pellets.length < 5) pellets.push({ x, y, life: 360 });
+        });
+
+        // Subtle sunken river pebbles (normalized coordinates)
+        const pebbles = [
+          { rx: 0.14, ry: 0.82, rw: 12, rh: 8, rot: 0.3 },
+          { rx: 0.21, ry: 0.88, rw: 8, rh: 6, rot: -0.4 },
+          { rx: 0.84, ry: 0.78, rw: 11, rh: 7, rot: 0.5 },
+          { rx: 0.77, ry: 0.86, rw: 7, rh: 5, rot: -0.2 },
+          { rx: 0.48, ry: 0.16, rw: 9, rh: 6, rot: 0.2 }
+        ];
+
+        // Realistic floating lotus leaves positioned safely inside margins so NONE are ever clipped
+        const lotusPads = [
+          { rx: 0.84, ry: 0.34, rad: 25, cleft: 2.35, phase: 0.2, dew: true, flower: true },
+          { rx: 0.70, ry: 0.20, rad: 15, cleft: 1.50, phase: 1.9, dew: false, flower: false },
+          { rx: 0.14, ry: 0.72, rad: 22, cleft: -0.65, phase: 3.1, dew: true, flower: false },
+          { rx: 0.26, ry: 0.82, rad: 13, cleft: -1.25, phase: 4.4, dew: false, flower: false }
+        ];
+
+        function buildSpineOutline(k) {
+          // Tapered realistic Koi fusiform profile across 14 spine segments
+          const widths = [4.6, 7.2, 8.6, 8.8, 8.1, 7.0, 5.8, 4.7, 3.7, 2.8, 2.1, 1.5, 1.1, 0.7];
+          const s = k.scale;
+          const left = [], right = [];
+          for (let i = 0; i < k.segs.length; i++) {
+            const p = k.segs[i];
+            const prev = i === 0 ? { x: p.x + Math.cos(k.ang), y: p.y + Math.sin(k.ang) } : k.segs[i - 1];
+            const dx = prev.x - p.x, dy = prev.y - p.y;
+            const len = Math.hypot(dx, dy) || 1;
+            const nx = -dy / len, ny = dx / len;
+            const w = widths[i] * s;
+            left.push({ x: p.x + nx * w, y: p.y + ny * w });
+            right.push({ x: p.x - nx * w, y: p.y - ny * w });
+          }
+          return { left, right };
+        }
+
+        function traceBodyPath(k, left, right, ox = 0, oy = 0) {
+          const s = k.scale;
+          const head = k.segs[0];
+          const noseX = head.x + Math.cos(k.ang) * 5.8 * s + ox;
+          const noseY = head.y + Math.sin(k.ang) * 5.8 * s + oy;
+          ctx.beginPath();
+          ctx.moveTo(noseX, noseY);
+          ctx.quadraticCurveTo(left[0].x + ox, left[0].y + oy, left[1].x + ox, left[1].y + oy);
+          for (let i = 2; i < left.length; i++) {
+            const prev = left[i - 1], cur = left[i];
+            ctx.quadraticCurveTo(prev.x + ox, prev.y + oy, (prev.x + cur.x) / 2 + ox, (prev.y + cur.y) / 2 + oy);
+          }
+          const lastL = left[left.length - 1], lastR = right[right.length - 1];
+          ctx.lineTo(lastL.x + ox, lastL.y + oy);
+          ctx.lineTo(lastR.x + ox, lastR.y + oy);
+          for (let i = right.length - 2; i >= 1; i--) {
+            const prev = right[i + 1], cur = right[i];
+            ctx.quadraticCurveTo(prev.x + ox, prev.y + oy, (prev.x + cur.x) / 2 + ox, (prev.y + cur.y) / 2 + oy);
+          }
+          ctx.quadraticCurveTo(right[0].x + ox, right[0].y + oy, noseX, noseY);
+          ctx.closePath();
+        }
+
+        function drawRealisticKoi(k, t, isDark) {
+          const s = k.scale;
+          const { left, right } = buildSpineOutline(k);
+
+          // 1. Deep soft pond-bed shadow (3D water depth)
+          ctx.save();
+          traceBodyPath(k, left, right, 5 * s, 9 * s);
+          ctx.fillStyle = isDark ? 'rgba(0, 0, 0, 0.36)' : 'rgba(12, 46, 62, 0.13)';
+          ctx.fill();
+          ctx.restore();
+
+          // 2. Flowing translucent pectoral fins (seg 2) & pelvic fins (seg 6)
+          const p1 = k.segs[1], p2 = k.segs[2];
+          const bAng = Math.atan2(p1.y - p2.y, p1.x - p2.x);
+          const finRow = Math.sin(t * 4.2 + k.phase) * 0.20;
+          const finColor = k.type === 'ogon' ? 'rgba(255, 240, 195, 0.62)' : 'rgba(255, 252, 248, 0.68)';
+
+          [-1, 1].forEach(side => {
+            ctx.save();
+            ctx.translate(p2.x, p2.y);
+            ctx.rotate(bAng + side * (1.18 + finRow));
+            const fg = ctx.createRadialGradient(5 * s, 0, 1, 9 * s, 0, 14 * s);
+            fg.addColorStop(0, finColor);
+            fg.addColorStop(1, 'rgba(255,255,255,0.06)');
+            ctx.fillStyle = fg;
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.bezierCurveTo(6 * s, -6 * s * side, 16 * s, -5 * s * side, 18 * s, 1 * s * side);
+            ctx.bezierCurveTo(13 * s, 6 * s * side, 5 * s, 5 * s * side, 0, 2 * s * side);
+            ctx.closePath();
+            ctx.fill();
+            // Subtle fin rays
+            ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+            ctx.lineWidth = 0.6;
+            for (let r = -1; r <= 1; r++) {
+              ctx.beginPath();
+              ctx.moveTo(2 * s, 0);
+              ctx.lineTo(14 * s, r * 2.5 * s);
+              ctx.stroke();
+            }
+            ctx.restore();
+          });
+
+          // Small pelvic fins at seg 6
+          const p5 = k.segs[5], p6 = k.segs[6];
+          const pvAng = Math.atan2(p5.y - p6.y, p5.x - p6.x);
+          [-1, 1].forEach(side => {
+            ctx.save();
+            ctx.translate(p6.x, p6.y);
+            ctx.rotate(pvAng + side * (1.35 - finRow * 0.5));
+            ctx.fillStyle = 'rgba(255, 250, 245, 0.45)';
+            ctx.beginPath();
+            ctx.ellipse(5 * s, 0, 5.5 * s, 2.6 * s, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          });
+
+          // 3. Flowing forked translucent tail fin (caudal)
+          const tb = k.segs[11], tt = k.segs[13];
+          const tAng = Math.atan2(tt.y - tb.y, tt.x - tb.x);
+          const tailWag = Math.sin(t * 6.0 + k.phase - 2.2) * 3.5 * s;
+          ctx.save();
+          ctx.translate(tt.x, tt.y);
+          ctx.rotate(tAng);
+          const tg = ctx.createLinearGradient(0, 0, 18 * s, 0);
+          tg.addColorStop(0, k.type === 'ogon' ? 'rgba(248, 212, 128, 0.78)' : 'rgba(255, 246, 240, 0.80)');
+          tg.addColorStop(1, 'rgba(255, 255, 255, 0.12)');
+          ctx.fillStyle = tg;
+          ctx.beginPath();
+          ctx.moveTo(-2 * s, 0);
+          ctx.quadraticCurveTo(8 * s, -9 * s + tailWag * 0.4, 18 * s, -8.5 * s + tailWag);
+          ctx.quadraticCurveTo(10 * s, tailWag * 0.5, 18 * s, 8.5 * s + tailWag);
+          ctx.quadraticCurveTo(8 * s, 9 * s + tailWag * 0.4, -2 * s, 0);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+
+          // 4. Delicate Koi whisker barbels at snout
+          const head = k.segs[0];
+          const nx = -Math.sin(k.ang), ny = Math.cos(k.ang);
+          ctx.strokeStyle = k.type === 'ogon' ? 'rgba(220,175,90,0.65)' : 'rgba(230,220,210,0.65)';
+          ctx.lineWidth = 0.85 * s;
+          [-1, 1].forEach(side => {
+            const bx = head.x + Math.cos(k.ang) * 4.2 * s + nx * 2.5 * s * side;
+            const by = head.y + Math.sin(k.ang) * 4.2 * s + ny * 2.5 * s * side;
+            ctx.beginPath();
+            ctx.moveTo(bx, by);
+            ctx.quadraticCurveTo(
+              bx + Math.cos(k.ang + side * 0.7) * 3.5 * s,
+              by + Math.sin(k.ang + side * 0.7) * 3.5 * s,
+              bx + Math.cos(k.ang + side * 1.15) * 5.2 * s,
+              by + Math.sin(k.ang + side * 1.15) * 5.2 * s
+            );
+            ctx.stroke();
+          });
+
+          // 5. Realistic Koi Body Base + Markings clipped inside body
+          ctx.save();
+          traceBodyPath(k, left, right);
+          const bodyGrad = ctx.createLinearGradient(head.x, head.y, k.segs[12].x, k.segs[12].y);
+          if (k.type === 'ogon') {
+            bodyGrad.addColorStop(0, '#FFF4CE');
+            bodyGrad.addColorStop(0.4, '#F5C452');
+            bodyGrad.addColorStop(1, '#E39D28');
+          } else {
+            bodyGrad.addColorStop(0, '#FFFFFF');
+            bodyGrad.addColorStop(0.55, '#FAF6F0');
+            bodyGrad.addColorStop(1, '#EFE8DF');
+          }
+          ctx.fillStyle = bodyGrad;
+          ctx.fill();
+          ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.18)' : 'rgba(130, 120, 112, 0.28)';
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+
+          ctx.clip();
+
+          // Organic Kohaku / Sanke vermilion-crimson Hi markings
+          if (k.type === 'kohaku' || k.type === 'sanke') {
+            const hiGrad = ctx.createRadialGradient(k.segs[2].x, k.segs[2].y, 1, k.segs[3].x, k.segs[3].y, 16 * s);
+            hiGrad.addColorStop(0, '#EE2B1F');
+            hiGrad.addColorStop(1, '#C41612');
+            ctx.fillStyle = hiGrad;
+            // Head crown patch (Tancho/Inazuma style)
+            ctx.beginPath();
+            ctx.ellipse(k.segs[1].x + Math.cos(k.ang) * 1.2 * s, k.segs[1].y + Math.sin(k.ang) * 1.2 * s, 6.2 * s, 5.2 * s, k.ang, 0, Math.PI * 2);
+            ctx.fill();
+            // Mid-back saddle patch
+            ctx.beginPath();
+            ctx.ellipse(k.segs[5].x + nx * 1.5 * s, k.segs[5].y + ny * 1.5 * s, 8.8 * s, 6.0 * s, k.ang + 0.15, 0, Math.PI * 2);
+            ctx.fill();
+            // Rear accent patch
+            ctx.beginPath();
+            ctx.ellipse(k.segs[9].x - nx * 1.2 * s, k.segs[9].y - ny * 1.2 * s, 5.4 * s, 3.8 * s, k.ang - 0.1, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          if (k.type === 'sanke') {
+            // Sumi ink-black organic accents
+            ctx.fillStyle = '#1E232B';
+            ctx.beginPath(); ctx.ellipse(k.segs[3].x - nx * 3.0 * s, k.segs[3].y - ny * 3.0 * s, 3.6 * s, 2.5 * s, k.ang, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.ellipse(k.segs[7].x + nx * 2.2 * s, k.segs[7].y + ny * 2.2 * s, 3.2 * s, 2.1 * s, k.ang, 0, Math.PI * 2); ctx.fill();
+          }
+
+          // 3D glossy water-light sheen along dorsal spine
+          ctx.beginPath();
+          ctx.moveTo(k.segs[1].x, k.segs[1].y);
+          for (let i = 2; i <= 10; i++) ctx.lineTo(k.segs[i].x, k.segs[i].y);
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.36)';
+          ctx.lineWidth = 3.2 * s;
+          ctx.lineCap = 'round';
+          ctx.stroke();
+
+          ctx.restore();
+
+          // 6. Subtle dorsal fin ridge
+          ctx.beginPath();
+          ctx.moveTo(k.segs[3].x, k.segs[3].y);
+          for (let i = 4; i <= 8; i++) ctx.lineTo(k.segs[i].x, k.segs[i].y);
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+          ctx.lineWidth = 1.3 * s;
+          ctx.lineCap = 'round';
+          ctx.stroke();
+
+          // 7. Tiny realistic eyes
+          ctx.fillStyle = '#15191F';
+          [-1, 1].forEach(side => {
+            const ex = head.x + Math.cos(k.ang) * 1.4 * s + nx * 4.3 * s * side;
+            const ey = head.y + Math.sin(k.ang) * 1.4 * s + ny * 4.3 * s * side;
+            ctx.beginPath(); ctx.arc(ex, ey, 1.35 * s, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = 'rgba(255,255,255,0.65)';
+            ctx.beginPath(); ctx.arc(ex + 0.35 * s, ey - 0.35 * s, 0.45 * s, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#15191F';
+          });
+        }
+
+        function drawRealisticLotusPad(pad, t, isDark) {
+          const R = pad.rad * Math.min(1.04, Math.max(0.72, H / 155));
+          const padX = R + 12, padY = R + 10;
+          const baseX = Math.max(padX, Math.min(W - padX, W * pad.rx));
+          const baseY = Math.max(padY, Math.min(H - padY, H * pad.ry));
+          const cx = baseX + Math.sin(t * 0.65 + pad.phase) * 1.6;
+          const cy = baseY + Math.cos(t * 0.55 + pad.phase) * 1.2;
+          const rot = pad.cleft + Math.sin(t * 0.45 + pad.phase) * 0.04;
+
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(rot);
+
+          // Underwater leaf shadow
+          ctx.save();
+          ctx.translate(3, 5);
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          for (let i = 0; i <= 36; i++) {
+            const a = 0.24 + (i / 36) * (Math.PI * 2 - 0.48);
+            const waveR = R * (0.96 + 0.045 * Math.sin(a * 9 + pad.phase));
+            ctx.lineTo(Math.cos(a) * waveR, Math.sin(a) * waveR);
+          }
+          ctx.closePath();
+          ctx.fillStyle = isDark ? 'rgba(0, 0, 0, 0.42)' : 'rgba(10, 40, 35, 0.16)';
+          ctx.fill();
+          ctx.restore();
+
+          // Organic scalloped lotus leaf silhouette with V-cleft notch
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          for (let i = 0; i <= 40; i++) {
+            const a = 0.24 + (i / 40) * (Math.PI * 2 - 0.48);
+            const waveR = R * (0.955 + 0.045 * Math.sin(a * 9 + pad.phase));
+            ctx.lineTo(Math.cos(a) * waveR, Math.sin(a) * waveR);
+          }
+          ctx.closePath();
+
+          // Rich botanical radial leaf gradient
+          const lg = ctx.createRadialGradient(-R * 0.15, -R * 0.15, R * 0.08, 0, 0, R * 1.05);
+          if (isDark) {
+            lg.addColorStop(0, '#4E9A62');
+            lg.addColorStop(0.55, '#2E6E43');
+            lg.addColorStop(1, '#1C4A2C');
+          } else {
+            lg.addColorStop(0, '#6BB46E');
+            lg.addColorStop(0.5, '#3E874B');
+            lg.addColorStop(0.88, '#286438');
+            lg.addColorStop(1, '#1F512D');
+          }
+          ctx.fillStyle = lg;
+          ctx.fill();
+
+          // Subtle leaf edge rim
+          ctx.strokeStyle = isDark ? 'rgba(130, 210, 145, 0.25)' : 'rgba(22, 68, 34, 0.35)';
+          ctx.lineWidth = 0.9;
+          ctx.stroke();
+
+          // Radiating botanical leaf veins from center stem point
+          ctx.save();
+          ctx.clip();
+          ctx.strokeStyle = 'rgba(198, 236, 175, 0.32)';
+          ctx.lineWidth = 0.75;
+          const veinCount = 11;
+          for (let v = 0; v < veinCount; v++) {
+            const a = 0.42 + (v / (veinCount - 1)) * (Math.PI * 2 - 0.84);
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.quadraticCurveTo(Math.cos(a + 0.06) * R * 0.55, Math.sin(a + 0.06) * R * 0.55, Math.cos(a) * R * 0.94, Math.sin(a) * R * 0.94);
+            ctx.stroke();
+          }
+          // Center stem dimple
+          ctx.fillStyle = 'rgba(175, 224, 145, 0.45)';
+          ctx.beginPath(); ctx.arc(0, 0, R * 0.08, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+
+          // Tiny glistening water dewdrop on leaf
+          if (pad.dew) {
+            const dx = -R * 0.38, dy = R * 0.22;
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+            ctx.beginPath(); ctx.ellipse(dx, dy, 2.3, 1.9, 0.3, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+            ctx.beginPath(); ctx.arc(dx - 0.6, dy - 0.5, 0.7, 0, Math.PI * 2); ctx.fill();
+          }
+
+          // Delicate layered pink-white Lotus blossom on main pad
+          if (pad.flower) {
+            ctx.save();
+            ctx.translate(-R * 0.14, R * 0.06);
+            ctx.rotate(-rot + 0.25);
+            const fR = R * 0.42;
+            // Outer petals (8)
+            for (let p = 0; p < 8; p++) {
+              ctx.save();
+              ctx.rotate((p * Math.PI * 2) / 8);
+              const pg = ctx.createLinearGradient(0, 0, fR, 0);
+              pg.addColorStop(0, '#FFF5F7');
+              pg.addColorStop(0.65, '#F9B8C8');
+              pg.addColorStop(1, '#E66D8B');
+              ctx.fillStyle = pg;
+              ctx.beginPath();
+              ctx.ellipse(fR * 0.55, 0, fR * 0.56, fR * 0.26, 0, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.restore();
+            }
+            // Inner petals (6)
+            for (let p = 0; p < 6; p++) {
+              ctx.save();
+              ctx.rotate((p * Math.PI * 2) / 6 + 0.3);
+              ctx.fillStyle = '#FFE4EC';
+              ctx.beginPath();
+              ctx.ellipse(fR * 0.35, 0, fR * 0.36, fR * 0.19, 0, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.restore();
+            }
+            // Golden stamen center
+            ctx.fillStyle = '#F6C23E';
+            ctx.beginPath(); ctx.arc(0, 0, fR * 0.22, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+          }
+
+          ctx.restore();
+        }
+
+        let lastFrame = 0;
+        function tickPond(now) {
+          requestAnimationFrame(tickPond);
+          if (enginePaused || activeStageView !== 'berakhlak') return;
+          if (now - lastFrame < 30) return; // ~33 fps smooth & ultra-low CPU
+          lastFrame = now;
+
+          const t = now / 1000;
+          const isDark = (state.profil.sidebarAccent === 'dark');
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, W, H);
+
+          // 1. Faint river pebbles at pond bed
+          ctx.fillStyle = isDark ? 'rgba(255,255,255,0.04)' : 'rgba(65, 92, 102, 0.08)';
+          pebbles.forEach(pb => {
+            ctx.save();
+            ctx.translate(W * pb.rx, H * pb.ry);
+            ctx.rotate(pb.rot);
+            ctx.beginPath(); ctx.ellipse(0, 0, pb.rw, pb.rh, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+          });
+
+          // 2. Subtle moving sunlight water caustics
+          ctx.strokeStyle = isDark ? 'rgba(130, 210, 235, 0.06)' : 'rgba(255, 255, 255, 0.26)';
+          ctx.lineWidth = 1.2;
+          for (let c = 0; c < 3; c++) {
+            const cx = W * (0.25 + c * 0.25) + Math.sin(t * 0.7 + c * 2) * 14;
+            const cy = H * (0.42 + (c % 2) * 0.22) + Math.cos(t * 0.6 + c) * 10;
+            ctx.beginPath();
+            ctx.ellipse(cx, cy, 28 + c * 6, 12 + c * 3, t * 0.15 + c, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+
+          // 3. Floating pellets
+          for (let i = pellets.length - 1; i >= 0; i--) {
+            const p = pellets[i];
+            p.life--;
+            if (p.life <= 0) { pellets.splice(i, 1); continue; }
+            ctx.fillStyle = '#B86E24';
+            ctx.beginPath(); ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2); ctx.fill();
+          }
+
+          // 4. Update & draw Koi (swimming underneath lotus leaves!)
+          kois.forEach(k => {
+            let desired = k.ang + Math.sin(t * 0.75 + k.phase) * 0.025 + k.turnBias;
+            let chasing = false;
+            if (pellets.length) {
+              const tg = pellets[0];
+              const dist = Math.hypot(tg.x - k.x, tg.y - k.y);
+              if (dist < 13) {
+                pellets.shift();
+                ripples.push({ x: tg.x, y: tg.y, r: 3, maxR: 34, a: 0.62 });
+              } else {
+                desired = Math.atan2(tg.y - k.y, tg.x - k.x);
+                chasing = true;
+              }
+            } else {
+              const mx = 28, my = Math.min(28, H * 0.26);
+              if (k.x < mx || k.x > W - mx || k.y < my || k.y > H - my) {
+                desired = Math.atan2(H * 0.52 - k.y, W * 0.5 - k.x);
+              }
+            }
+            let diff = desired - k.ang;
+            while (diff > Math.PI) diff -= Math.PI * 2;
+            while (diff < -Math.PI) diff += Math.PI * 2;
+            k.ang += diff * (chasing ? 0.07 : 0.042);
+
+            const sp = chasing ? k.baseSpeed * 1.48 : k.baseSpeed * (0.92 + 0.14 * Math.sin(t * 1.1 + k.phase));
+            k.x = Math.max(8, Math.min(W - 8, k.x + Math.cos(k.ang) * sp));
+            k.y = Math.max(8, Math.min(H - 8, k.y + Math.sin(k.ang) * sp));
+
+            k.segs[0].x = k.x; k.segs[0].y = k.y;
+            const segLen = 3.6 * k.scale;
+            for (let i = 1; i < k.segs.length; i++) {
+              const prev = k.segs[i - 1], cur = k.segs[i];
+              const a = Math.atan2(cur.y - prev.y, cur.x - prev.x);
+              const sway = Math.sin(t * 5.6 + k.phase - i * 0.45) * 0.045 * (i / k.segs.length);
+              cur.x = prev.x + Math.cos(a + sway) * segLen;
+              cur.y = prev.y + Math.sin(a + sway) * segLen;
+            }
+            drawRealisticKoi(k, t, isDark);
+          });
+
+          // 5. Concentric water ripples
+          for (let i = ripples.length - 1; i >= 0; i--) {
+            const rp = ripples[i];
+            rp.r += 0.78;
+            rp.a -= 0.015;
+            if (rp.a <= 0 || rp.r > rp.maxR) { ripples.splice(i, 1); continue; }
+            ctx.strokeStyle = isDark
+              ? `rgba(175, 225, 245, ${rp.a * 0.50})`
+              : `rgba(22, 108, 128, ${rp.a * 0.36})`;
+            ctx.lineWidth = 1.25;
+            ctx.beginPath(); ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2); ctx.stroke();
+          }
+
+          // 6. Realistic floating lotus leaves & blossom on top of water
+          lotusPads.forEach(pad => drawRealisticLotusPad(pad, t, isDark));
+        }
+        requestAnimationFrame(tickPond);
+      })();
+    })();
+  </script>
+</body>
+</html>
