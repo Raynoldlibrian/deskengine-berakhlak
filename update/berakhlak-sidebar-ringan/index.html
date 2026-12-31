@@ -276,8 +276,8 @@
     .koi-pond-wrap {
       margin: auto -18px -10px -18px;
       padding-top: 4px;
-      flex: 0 0 136px;
-      height: 136px;
+      flex: 0 0 144px;
+      height: 144px;
       border-radius: 0;
       position: relative;
       overflow: hidden;
@@ -286,6 +286,86 @@
       background: transparent;
       box-shadow: none;
     }
+    .koi-pond-wrap.hidden { display: none; }
+
+    /* Mode Switch OFF: Ringkasan Tenang rata atas di bawah #bangga melayani bangsa */
+    .summary-zone {
+      display: none;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 7px;
+      margin-top: 6px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--glass-line);
+    }
+    .summary-zone.active { display: flex; }
+    .sum-agenda {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      cursor: pointer;
+    }
+    .sum-agenda:hover .sum-agenda-txt { color: var(--accent); }
+    .sum-date-pill {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      padding: 1.5px 7px;
+      border-radius: 9999px;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--field-border);
+    }
+    .sum-agenda-txt {
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.32;
+      color: var(--muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      transition: color 0.14s ease;
+    }
+    .sum-todos {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 4px;
+    }
+    .sum-todo-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 3px 4px;
+      border-radius: 8px;
+      font-size: 10.8px;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.2s ease, background 0.14s ease;
+    }
+    .sum-todo-row:hover { background: var(--field-card); color: inherit; }
+    .sum-todo-row.vanish { opacity: 0; transform: translateX(12px); }
+    .sum-chk {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      border: 1.3px solid var(--field-border);
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .sum-todo-row.vanish .sum-chk { background: var(--accent); border-color: var(--accent); }
+    .sum-todo-txt { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sum-empty { font-size: 10.5px; color: var(--muted); opacity: 0.72; font-style: italic; }
     #sidebar-panel.accent-teal .koi-pond-wrap,
     #sidebar-panel.accent-dark .koi-pond-wrap {
       background: transparent;
@@ -1042,7 +1122,15 @@
             </div>
           </div>
 
-          <div class="koi-pond-wrap" id="koi-pond-wrap" title="Klik kolam untuk riak air &amp; beri pakan koi">
+          <div class="summary-zone" id="summary-zone">
+            <div class="sum-agenda" id="sum-agenda-btn" style="display:none;">
+              <span class="sum-date-pill" id="sum-agenda-date"></span>
+              <span class="sum-agenda-txt" id="sum-agenda-txt"></span>
+            </div>
+            <div class="sum-todos" id="sum-todos"></div>
+          </div>
+
+          <div class="koi-pond-wrap" id="koi-pond-wrap" title="Klik gelembung atau kolam air">
             <canvas id="koi-pond-canvas"></canvas>
           </div>
         </section>
@@ -1073,6 +1161,14 @@
                 <button type="button" class="s-seg-btn" data-val="pria">Pria</button>
                 <button type="button" class="s-seg-btn" data-val="hijab">Berhijab</button>
                 <button type="button" class="s-seg-btn" data-val="cewek">Wanita</button>
+              </div>
+            </div>
+
+            <div class="s-field">
+              <label>Tampilan Ruang Bawah Panel</label>
+              <div class="s-seg-group" id="seg-koi" style="grid-template-columns:repeat(2,1fr);">
+                <button type="button" class="s-seg-btn" data-val="on">Kolam Koi</button>
+                <button type="button" class="s-seg-btn" data-val="off">Ringkasan Tenang</button>
               </div>
             </div>
 
@@ -1297,7 +1393,8 @@
           logoDataUrl: '',
           sheetUrl: DEFAULT_SHEET_URL,
           sidebarAccent: 'merah',
-          avatar: 'pria'
+          avatar: 'pria',
+          showKoi: true
         },
         todos: [
           { id: 't1', text: 'Cek disposisi surat masuk & agenda hari ini', done: false },
@@ -1320,6 +1417,7 @@
           if (!mergedProfil.sheetUrl) mergedProfil.sheetUrl = DEFAULT_SHEET_URL;
           if (!mergedProfil.sidebarAccent) mergedProfil.sidebarAccent = 'merah';
           if (!mergedProfil.avatar) mergedProfil.avatar = 'pria';
+          if (typeof mergedProfil.showKoi !== 'boolean') mergedProfil.showKoi = true;
           return { ...defaultState(), ...p, profil: mergedProfil };
         } catch { return defaultState(); }
       }
@@ -1634,6 +1732,122 @@
         b.style.display = activeTodos > 0 ? 'inline-flex' : 'none';
         const tc = $('todo-count-label');
         if (tc) tc.textContent = activeTodos > 0 ? `${activeTodos} aktif` : 'Semua selesai';
+
+        renderHomeWidgets();
+      }
+
+      /* =================================================================
+         RINGKASAN AGENDA TERDEKAT (FILTER ANTI-ULTAH) & TUGAS FRONT PANEL
+         ================================================================= */
+      const MONTHS_SHORT = ['JAN','FEB','MAR','APR','MEI','JUN','JUL','AGS','SEP','OKT','NOV','DES'];
+      const BDAY_RE = /\b(ulang\s*tahun|ultah|milad|birthday|bday|hbd)\b/i;
+
+      function summarizeAgendaText(raw) {
+        let s = String(raw || '').replace(/\s+/g, ' ').trim();
+        if (!s) return '';
+        // Jika gabungan beberapa peringatan berpola "... (tanggal) ... (tanggal)", ambil poin utama pertama
+        const mFirst = s.match(/^([^()]+?)\s*\([^)]+\)/);
+        if (mFirst && mFirst[1].trim().length >= 5) {
+          s = mFirst[1].trim();
+        } else {
+          // Buang keterangan tanggal dalam kurung di akhir
+          s = s.replace(/\s*\(\d{1,2}\s+[A-Za-z]+\s+\d{4}\)/g, '').trim();
+        }
+        return s;
+      }
+
+      function getNextImportantAgenda() {
+        const today = todayKey();
+        const candidates = [];
+        const pushFrom = (map) => {
+          if (!map) return;
+          for (const [dk, arr] of Object.entries(map)) {
+            if (dk < today || !Array.isArray(arr)) continue;
+            for (const ev of arr) {
+              const raw = String((ev && ev.text) || '').trim();
+              if (!raw || BDAY_RE.test(raw)) continue;
+              const shortTxt = summarizeAgendaText(raw);
+              if (!shortTxt || BDAY_RE.test(shortTxt)) continue;
+              candidates.push({ dk, text: shortTxt });
+            }
+          }
+        };
+        pushFrom(state.sheetAgendas);
+        pushFrom(state.agendas);
+        candidates.sort((a, b) => a.dk.localeCompare(b.dk));
+        if (!candidates.length) return null;
+        const best = candidates[0];
+        const [yy, mm, dd] = best.dk.split('-');
+        const mo = MONTHS_SHORT[Math.max(0, Number(mm) - 1)] || mm;
+        return {
+          dk: best.dk,
+          shortDate: `${Number(dd)} ${mo}`,
+          fullDate: `${Number(dd)} ${mo} ${yy}`,
+          text: best.text
+        };
+      }
+
+      function openAgendaAtDate(dk) {
+        if (dk) {
+          const [yy, mm, dd] = dk.split('-').map(Number);
+          calView = new Date(yy, mm - 1, 1);
+          calSelected = dk;
+        }
+        renderCalendar();
+        setStageView('agenda');
+      }
+
+      let syncKoiBubbles = () => {};
+
+      function renderHomeWidgets() {
+        const useKoi = state.profil.showKoi !== false;
+        const pond = $('koi-pond-wrap');
+        const sum = $('summary-zone');
+        if (pond) pond.classList.toggle('hidden', !useKoi);
+        if (sum) sum.classList.toggle('active', !useKoi);
+
+        const nextAg = getNextImportantAgenda();
+        const agBtn = $('sum-agenda-btn');
+        if (agBtn) {
+          if (nextAg) {
+            agBtn.style.display = 'flex';
+            $('sum-agenda-date').textContent = nextAg.fullDate;
+            $('sum-agenda-txt').textContent = nextAg.text;
+            agBtn.onclick = () => openAgendaAtDate(nextAg.dk);
+          } else {
+            agBtn.style.display = 'none';
+          }
+        }
+
+        const todoBox = $('sum-todos');
+        if (todoBox) {
+          const active = state.todos.filter(t => !t.done);
+          if (!active.length) {
+            todoBox.innerHTML = `<div class="sum-empty">Semua tugas selesai ✓</div>`;
+          } else {
+            todoBox.innerHTML = active.slice(0, 2).map(t => `
+              <div class="sum-todo-row" data-sum-tid="${t.id}">
+                <span class="sum-chk"></span>
+                <span class="sum-todo-txt">${escapeHtml(t.text)}</span>
+              </div>
+            `).join('');
+            todoBox.querySelectorAll('[data-sum-tid]').forEach(row => row.addEventListener('click', () => {
+              const it = state.todos.find(x => x.id === row.dataset.sumTid);
+              if (!it) return;
+              row.classList.add('vanish');
+              const chk = row.querySelector('.sum-chk');
+              if (chk) chk.textContent = '✓';
+              setTimeout(() => {
+                it.done = true;
+                saveState();
+                renderPanelMeta();
+                playMascot('jempol', `Keren! Tugas “${it.text}” selesai 👍`, 3800);
+              }, 190);
+            }));
+          }
+        }
+
+        syncKoiBubbles();
       }
 
       /* =================================================================
@@ -1642,8 +1856,10 @@
       function syncSegButtons() {
         const ac = state.profil.sidebarAccent || 'merah';
         const av = state.profil.avatar || 'pria';
+        const koiVal = state.profil.showKoi !== false ? 'on' : 'off';
         document.querySelectorAll('#seg-accent .s-seg-btn').forEach(b => b.classList.toggle('active', b.dataset.val === ac));
         document.querySelectorAll('#seg-avatar .s-seg-btn').forEach(b => b.classList.toggle('active', b.dataset.val === av));
+        document.querySelectorAll('#seg-koi .s-seg-btn').forEach(b => b.classList.toggle('active', b.dataset.val === koiVal));
       }
       document.querySelectorAll('#seg-accent .s-seg-btn').forEach(b => b.addEventListener('click', () => {
         state.profil.sidebarAccent = b.dataset.val;
@@ -1652,6 +1868,10 @@
       document.querySelectorAll('#seg-avatar .s-seg-btn').forEach(b => b.addEventListener('click', () => {
         state.profil.avatar = b.dataset.val;
         saveState(); syncSegButtons(); renderPanelMeta();
+      }));
+      document.querySelectorAll('#seg-koi .s-seg-btn').forEach(b => b.addEventListener('click', () => {
+        state.profil.showKoi = (b.dataset.val === 'on');
+        saveState(); syncSegButtons(); renderHomeWidgets();
       }));
 
       $('btn-open-profil').addEventListener('click', () => {
@@ -1777,7 +1997,7 @@
         box.innerHTML = sHtml + lHtml;
         box.querySelectorAll('[data-del-ag]').forEach(b => b.addEventListener('click', () => {
           state.agendas[calSelected] = (state.agendas[calSelected] || []).filter(x => x.id !== b.dataset.delAg);
-          saveState(); renderCalendar();
+          saveState(); renderCalendar(); renderHomeWidgets();
         }));
       }
 
@@ -1787,7 +2007,7 @@
         state.agendas[calSelected] = state.agendas[calSelected] || [];
         state.agendas[calSelected].push({ id: 'a' + Date.now(), text: txt });
         $('cal-agenda-input').value = '';
-        saveState(); renderCalendar(); showToast('Agenda ditambahkan');
+        saveState(); renderCalendar(); renderHomeWidgets(); showToast('Agenda ditambahkan');
       }
       $('cal-prev').addEventListener('click', () => { calView.setMonth(calView.getMonth() - 1); renderCalendar(); });
       $('cal-next').addEventListener('click', () => { calView.setMonth(calView.getMonth() + 1); renderCalendar(); });
@@ -1847,7 +2067,7 @@
               map[dk].push({ text: ket, pelaksana: iPel >= 0 ? clean(cells[iPel]) : '', inspektur: iInsp >= 0 ? clean(cells[iInsp]) : '', padus: iPadus >= 0 ? clean(cells[iPadus]) : '' });
               cnt++;
             }
-            state.sheetAgendas = map; saveState(); renderCalendar();
+            state.sheetAgendas = map; saveState(); renderCalendar(); renderHomeWidgets();
             if (notify) showToast(`Tersinkron ${cnt} agenda upacara!`);
           } catch { if (notify) showToast('Gagal membaca Google Sheet'); }
         };
@@ -1985,10 +2205,95 @@
 
         const ripples = [];
         const pellets = [];
+        const bursts = [];
+        let bubbles = [];
+        const hoverPos = { x: -999, y: -999 };
+
+        function hitBubble(x, y) {
+          for (let i = bubbles.length - 1; i >= 0; i--) {
+            const b = bubbles[i];
+            if (Math.hypot(x - b.x, y - b.y) <= b.r + 4) return b;
+          }
+          return null;
+        }
+
+        syncKoiBubbles = function () {
+          const wanted = [];
+          const nextAg = getNextImportantAgenda();
+          if (nextAg) {
+            wanted.push({ kind: 'agenda', id: 'ag_' + nextAg.dk, dk: nextAg.dk, tag: nextAg.shortDate, label: nextAg.text });
+          }
+          state.todos.filter(t => !t.done).slice(0, 3).forEach(t => {
+            wanted.push({ kind: 'todo', id: t.id, tag: 'TUGAS', label: t.text });
+          });
+
+          const lanes = [88, 250, 168, 114];
+          const next = [];
+          wanted.forEach((item, idx) => {
+            const ex = bubbles.find(b => b.id === item.id);
+            if (ex) {
+              ex.tag = item.tag;
+              ex.label = item.label;
+              ex.dk = item.dk;
+              next.push(ex);
+            } else {
+              const lx = lanes[idx % lanes.length];
+              next.push({
+                ...item,
+                x: lx,
+                baseX: lx,
+                y: H + 32 + idx * 62,
+                vy: 0.24 + (idx % 2) * 0.05,
+                r: item.kind === 'agenda' ? 39 : 37,
+                phase: idx * 1.9 + Math.random() * 2
+              });
+            }
+          });
+          bubbles = next;
+        };
+
+        wrap.addEventListener('mousemove', (e) => {
+          const r = wrap.getBoundingClientRect();
+          hoverPos.x = e.clientX - r.left;
+          hoverPos.y = e.clientY - r.top;
+        });
+        wrap.addEventListener('mouseleave', () => { hoverPos.x = -999; hoverPos.y = -999; });
 
         wrap.addEventListener('click', (e) => {
           const r = wrap.getBoundingClientRect();
           const x = e.clientX - r.left, y = e.clientY - r.top;
+          const hit = hitBubble(x, y);
+          if (hit) {
+            const col = hit.kind === 'agenda' ? '#C47A12' : (state.profil.sidebarAccent === 'teal' ? '#0E555B' : '#D60A16');
+            ripples.push({ x: hit.x, y: hit.y, r: hit.r * 0.55, maxR: hit.r + 34, a: 0.85, color: col });
+            for (let i = 0; i < 15; i++) {
+              const ang = (i / 15) * Math.PI * 2 + Math.random() * 0.25;
+              const spd = 1.5 + Math.random() * 2.1;
+              bursts.push({
+                x: hit.x + Math.cos(ang) * hit.r * 0.65,
+                y: hit.y + Math.sin(ang) * hit.r * 0.65,
+                vx: Math.cos(ang) * spd,
+                vy: Math.sin(ang) * spd - 0.3,
+                r: 1.7 + Math.random() * 2.2,
+                a: 0.95,
+                color: col
+              });
+            }
+            if (hit.kind === 'todo') {
+              const it = state.todos.find(t => t.id === hit.id);
+              if (it) {
+                it.done = true;
+                bubbles = bubbles.filter(b => b.id !== hit.id);
+                saveState();
+                renderPanelMeta();
+                playMascot('jempol', `Pop! Tugas “${it.text}” selesai 👍`, 3800);
+                showToast(`Tugas “${it.text}” selesai!`);
+              }
+            } else {
+              openAgendaAtDate(hit.dk);
+            }
+            return;
+          }
           ripples.push({ x, y, r: 3, maxR: 46, a: 0.72 });
           ripples.push({ x, y, r: 0.5, maxR: 30, a: 0.50 });
           if (pellets.length < 5) pellets.push({ x, y, life: 360 });
@@ -2351,10 +2656,128 @@
           ctx.restore();
         }
 
+        function wrapBubbleLines(text, maxW, maxLines = 3) {
+          const words = String(text || '').split(/\s+/).filter(Boolean);
+          const lines = [];
+          let cur = '';
+          for (const w of words) {
+            const test = cur ? cur + ' ' + w : w;
+            if (ctx.measureText(test).width > maxW && cur) {
+              lines.push(cur);
+              cur = w;
+              if (lines.length === maxLines - 1) break;
+            } else {
+              cur = test;
+            }
+          }
+          if (cur && lines.length < maxLines) lines.push(cur);
+          if (lines.length) {
+            let last = lines[lines.length - 1];
+            while (ctx.measureText(last).width > maxW && last.length > 4) last = last.slice(0, -2) + '…';
+            lines[lines.length - 1] = last;
+          }
+          return lines;
+        }
+
+        function drawOrganicBubble(b, t, isHover, isDark) {
+          const R = b.r;
+          const isAg = b.kind === 'agenda';
+          const accentCol = isAg ? '#C47A12' : (state.profil.sidebarAccent === 'teal' ? '#0E555B' : '#D60A16');
+          const edgeAlpha = Math.min(1, Math.min((b.y + R * 0.5) / 34, (H + R * 0.6 - b.y) / 34));
+          if (edgeAlpha <= 0.02) return;
+
+          ctx.save();
+          ctx.globalAlpha = edgeAlpha;
+          ctx.translate(b.x, b.y);
+          const sc = isHover ? 1.08 : 1.0;
+          const wobX = 1 + Math.sin(t * 2.5 + b.phase) * 0.03;
+          const wobY = 1 - Math.sin(t * 2.5 + b.phase) * 0.03;
+          ctx.scale(sc * wobX, sc * wobY);
+
+          // Imperfect organic circle path
+          ctx.beginPath();
+          const steps = 32;
+          for (let i = 0; i <= steps; i++) {
+            const a = (i / steps) * Math.PI * 2;
+            const rr = R * (1 + 0.024 * Math.sin(a * 3 + t * 2.0 + b.phase) + 0.014 * Math.cos(a * 2 - t * 1.5));
+            const px = Math.cos(a) * rr, py = Math.sin(a) * rr;
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+
+          const rg = ctx.createRadialGradient(-R * 0.32, -R * 0.35, R * 0.12, 0, 0, R * 1.05);
+          if (isDark) {
+            rg.addColorStop(0, isHover ? 'rgba(255,255,255,0.28)' : 'rgba(255,255,255,0.20)');
+            rg.addColorStop(0.65, isAg ? 'rgba(217,138,28,0.14)' : 'rgba(120,195,225,0.14)');
+            rg.addColorStop(1, isAg ? 'rgba(245,176,65,0.34)' : 'rgba(229,56,64,0.30)');
+          } else {
+            rg.addColorStop(0, 'rgba(255,255,255,0.92)');
+            rg.addColorStop(0.62, isAg ? 'rgba(255,248,232,0.68)' : 'rgba(232,245,252,0.66)');
+            rg.addColorStop(1, isAg ? 'rgba(217,138,28,0.28)' : 'rgba(214,10,22,0.22)');
+          }
+          ctx.fillStyle = rg;
+          ctx.fill();
+
+          ctx.strokeStyle = isHover ? accentCol : (isDark ? 'rgba(255,255,255,0.45)' : 'rgba(255,255,255,0.95)');
+          ctx.lineWidth = isHover ? 1.9 : 1.35;
+          ctx.stroke();
+
+          // Cartoon glossy white specular reflection patch holding Date / TUGAS pill
+          ctx.save();
+          ctx.translate(-R * 0.12, -R * 0.56);
+          ctx.rotate(-0.13);
+          ctx.font = '800 7.6px "Plus Jakarta Sans", "Segoe UI", sans-serif';
+          const tw = ctx.measureText(b.tag).width + 11;
+          const th = 13;
+          ctx.beginPath();
+          ctx.roundRect(-tw / 2, -th / 2, tw, th, th / 2);
+          ctx.fillStyle = isDark ? 'rgba(255,255,255,0.92)' : 'rgba(255,255,255,0.96)';
+          ctx.fill();
+          ctx.fillStyle = accentCol;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(b.tag, 0, 0.5);
+          ctx.restore();
+
+          // Companion tiny white specular dot
+          ctx.beginPath();
+          ctx.arc(R * 0.42, -R * 0.44, 2.9, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255,255,255,0.86)';
+          ctx.fill();
+
+          // Subtle inner bottom-right reflection arc
+          ctx.beginPath();
+          ctx.arc(0, 0, R * 0.80, 0.45, 1.15);
+          ctx.strokeStyle = 'rgba(255,255,255,0.52)';
+          ctx.lineWidth = 1.5;
+          ctx.lineCap = 'round';
+          ctx.stroke();
+
+          // Centered wrapped text
+          ctx.font = '700 9.1px "Plus Jakarta Sans", "Segoe UI", sans-serif';
+          ctx.fillStyle = isDark ? '#F6F9FC' : '#181E24';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          const lines = wrapBubbleLines(b.label, R * 1.46, 3);
+          const lineH = 11.2;
+          const startY = 5 - ((lines.length - 1) * lineH) / 2;
+          lines.forEach((ln, i) => ctx.fillText(ln, 0, startY + i * lineH));
+
+          // Trailing mini air bubble
+          ctx.beginPath();
+          ctx.arc(-R * 0.28, R + 6, 2.8, 0, Math.PI * 2);
+          ctx.fillStyle = isDark ? 'rgba(255,255,255,0.25)' : 'rgba(255,255,255,0.80)';
+          ctx.fill();
+          ctx.strokeStyle = accentCol; ctx.lineWidth = 0.7; ctx.stroke();
+          ctx.restore();
+        }
+
+        syncKoiBubbles();
+
         let lastFrame = 0;
         function tickPond(now) {
           requestAnimationFrame(tickPond);
-          if (enginePaused || activeStageView !== 'berakhlak') return;
+          if (enginePaused || activeStageView !== 'berakhlak' || state.profil.showKoi === false) return;
           if (now - lastFrame < 30) return; // ~33 fps smooth & ultra-low CPU
           lastFrame = now;
 
@@ -2440,15 +2863,42 @@
             rp.r += 0.78;
             rp.a -= 0.015;
             if (rp.a <= 0 || rp.r > rp.maxR) { ripples.splice(i, 1); continue; }
-            ctx.strokeStyle = isDark
-              ? `rgba(175, 225, 245, ${rp.a * 0.50})`
-              : `rgba(22, 108, 128, ${rp.a * 0.36})`;
-            ctx.lineWidth = 1.25;
+            ctx.save();
+            ctx.globalAlpha = rp.a * 0.48;
+            ctx.strokeStyle = rp.color || (isDark ? '#AFE1F5' : '#166C80');
+            ctx.lineWidth = 1.3;
             ctx.beginPath(); ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2); ctx.stroke();
+            ctx.restore();
           }
 
           // 6. Realistic floating lotus leaves & blossom on top of water
           lotusPads.forEach(pad => drawRealisticLotusPad(pad, t, isDark));
+
+          // 7. Rising interactive organic circle bubbles (Agenda & active Tugas)
+          const hovered = hitBubble(hoverPos.x, hoverPos.y);
+          wrap.style.cursor = hovered ? 'pointer' : 'default';
+          bubbles.forEach(b => {
+            const isH = hovered && hovered.id === b.id;
+            if (!isH) {
+              b.y -= b.vy;
+              b.x = b.baseX + Math.sin(t * 1.2 + b.phase) * 10;
+              b.x = Math.max(b.r + 10, Math.min(W - b.r - 10, b.x));
+              if (b.y < -b.r - 12) b.y = H + b.r + 16;
+            }
+            drawOrganicBubble(b, t, isH, isDark);
+          });
+
+          // 8. Pop burst water droplets
+          for (let i = bursts.length - 1; i >= 0; i--) {
+            const p = bursts[i];
+            p.x += p.vx; p.y += p.vy; p.vy += 0.07; p.a -= 0.032;
+            if (p.a <= 0) { bursts.splice(i, 1); continue; }
+            ctx.save();
+            ctx.globalAlpha = p.a;
+            ctx.fillStyle = p.color;
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+          }
         }
         requestAnimationFrame(tickPond);
       })();
