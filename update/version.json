@@ -1,6 +1,6 @@
 {
     "html_url":  "https://raw.githubusercontent.com/Raynoldlibrian/deskengine-berakhlak/main/update/berakhlak-sidebar-ringan/index.html",
     "setup_url":  "https://github.com/Raynoldlibrian/deskengine-berakhlak/releases/latest",
-    "version":  "1.2.0",
-    "notes":  "Switch Kolam Koi / Ringkasan Tenang di Pengaturan, gelembung lingkaran kartun (klik gelembung tugas untuk pecahkan/selesai), \u0026 ringkasan agenda terdekat anti-ulang-tahun."
+    "version":  "1.2.1",
+    "notes":  "Naikkan blok Core Value (+28px ruang lega, bebas scrollbar saat Akuntabel/Loyal), perkecil jarak logo #bangga melayani bangsa, \u0026 pill tanggal agenda warna lembut lapis ke-3."
 }
