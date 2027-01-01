@@ -1,6 +1,7 @@
 {
     "html_url":  "https://raw.githubusercontent.com/Raynoldlibrian/deskengine-berakhlak/main/update/berakhlak-sidebar-ringan/index.html",
     "setup_url":  "https://github.com/Raynoldlibrian/deskengine-berakhlak/releases/latest",
-    "version":  "1.2.3",
-    "notes":  "Perlega tinggi kolam Koi ke 176px mengisi ruang bawah logo secara pas (0 scrollbar) \u0026 hilangkan kotak tooltip bawaan saat hover gelembung."
+    "version":  "2.0.0",
+    "mini_office_zip_url":  "https://raw.githubusercontent.com/Raynoldlibrian/deskengine-berakhlak/main/update/mini-office.zip",
+    "notes":  "DeskEngine v2.0 Terpadu (Ringan + Standar Mini-Office): Naskah Dinas TND + Tabel Dinamis \u0026 SEMPENA 2.982 Kode Klasifikasi (Perbup 31/2024 + Rekomendasi Otomatis), PDF Mini 100% Offline, 4 Micro-Tools ASN, \u0026 Auto-Update 1-Klik."
 }

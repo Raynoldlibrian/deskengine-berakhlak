@@ -247,6 +247,37 @@
     .gear-btn:hover { transform: rotate(28deg) scale(1.06); }
     .gear-btn.active { transform: rotate(90deg); }
 
+    .mini-office-btn {
+      height: 28px;
+      padding: 0 11px;
+      border-radius: 9999px;
+      border: 1px solid var(--glass-line);
+      background: var(--neu-btn-bg);
+      color: inherit;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: var(--neu-btn-shadow);
+      transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .mini-office-btn .ico { width: 12px; height: 12px; color: var(--accent); transition: color 0.16s ease; }
+    .mini-office-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: var(--neu-accent-shadow);
+      transform: translateY(-1px);
+    }
+    .mini-office-btn:hover .ico { color: #fff; }
+    .mini-office-btn:active { box-shadow: var(--neu-btn-pressed); transform: scale(0.97); }
+    .mini-office-btn.hidden { display: none; }
+
     /* =====================================================================
        MAIN CONTAINER / FRAME UTAMA (BERAKHLAK + SEMUA VIEW INLINE)
        ===================================================================== */
@@ -626,7 +657,7 @@
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
     }
 
-    .bangga-row { display: flex; align-items: center; padding-top: 0; }
+    .bangga-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 0; }
     .bangga-logo-wrap { position: relative; display: inline-flex; align-items: center; cursor: help; }
     .bangga-logo { height: 28px; width: auto; display: block; object-fit: contain; }
     #sidebar-panel.accent-dark .bangga-logo-wrap {
@@ -1121,6 +1152,10 @@
                 https://pngtree.com/freepng/logo-berakhlak-png-dan-bangga-melayani-bangsa-vector_8081466.html
               </div>
             </div>
+            <button type="button" class="mini-office-btn" id="btn-open-mini-office" title="Buka Mini-Office ASN (Naskah Dinas, PDF Mini, &amp; Tools)">
+              <svg class="ico" viewBox="0 0 512 512" aria-hidden="true"><path d="M184 48H328c4.4 0 8 3.6 8 8V96H176V56c0-4.4 3.6-8 8-8zm-56 8V96H64C28.7 96 0 124.7 0 160v96H192 320 512V160c0-35.3-28.7-64-64-64H384V56c0-30.9-25.1-56-56-56H184c-30.9 0-56 25.1-56 56zM512 288H320v32c0 17.7-14.3 32-32 32H224c-17.7 0-32-14.3-32-32V288H0V416c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V288z"/></svg>
+              <span>Mini-Office</span>
+            </button>
           </div>
 
           <div class="summary-zone" id="summary-zone">
@@ -1170,6 +1205,14 @@
               <div class="s-seg-group" id="seg-koi" style="grid-template-columns:repeat(2,1fr);">
                 <button type="button" class="s-seg-btn" data-val="on">Kolam Koi</button>
                 <button type="button" class="s-seg-btn" data-val="off">Ringkasan Tenang</button>
+              </div>
+            </div>
+
+            <div class="s-field">
+              <label>Pintasan Mini-Office</label>
+              <div class="s-seg-group" id="seg-mini-office" style="grid-template-columns:repeat(2,1fr);">
+                <button type="button" class="s-seg-btn" data-val="on">Tampil</button>
+                <button type="button" class="s-seg-btn" data-val="off">Sembunyi</button>
               </div>
             </div>
 
@@ -1395,7 +1438,8 @@
           sheetUrl: DEFAULT_SHEET_URL,
           sidebarAccent: 'merah',
           avatar: 'pria',
-          showKoi: true
+          showKoi: true,
+          showMiniOffice: true
         },
         todos: [
           { id: 't1', text: 'Cek disposisi surat masuk & agenda hari ini', done: false },
@@ -1419,6 +1463,7 @@
           if (!mergedProfil.sidebarAccent) mergedProfil.sidebarAccent = 'merah';
           if (!mergedProfil.avatar) mergedProfil.avatar = 'pria';
           if (typeof mergedProfil.showKoi !== 'boolean') mergedProfil.showKoi = true;
+          if (typeof mergedProfil.showMiniOffice !== 'boolean') mergedProfil.showMiniOffice = true;
           return { ...defaultState(), ...p, profil: mergedProfil };
         } catch { return defaultState(); }
       }
@@ -1802,6 +1847,8 @@
 
       function renderHomeWidgets() {
         const useKoi = state.profil.showKoi !== false;
+        const moBtn = $('btn-open-mini-office');
+        if (moBtn) moBtn.classList.toggle('hidden', state.profil.showMiniOffice === false);
         const pond = $('koi-pond-wrap');
         const sum = $('summary-zone');
         if (pond) pond.classList.toggle('hidden', !useKoi);
@@ -1858,9 +1905,11 @@
         const ac = state.profil.sidebarAccent || 'merah';
         const av = state.profil.avatar || 'pria';
         const koiVal = state.profil.showKoi !== false ? 'on' : 'off';
+        const moVal = state.profil.showMiniOffice !== false ? 'on' : 'off';
         document.querySelectorAll('#seg-accent .s-seg-btn').forEach(b => b.classList.toggle('active', b.dataset.val === ac));
         document.querySelectorAll('#seg-avatar .s-seg-btn').forEach(b => b.classList.toggle('active', b.dataset.val === av));
         document.querySelectorAll('#seg-koi .s-seg-btn').forEach(b => b.classList.toggle('active', b.dataset.val === koiVal));
+        document.querySelectorAll('#seg-mini-office .s-seg-btn').forEach(b => b.classList.toggle('active', b.dataset.val === moVal));
       }
       document.querySelectorAll('#seg-accent .s-seg-btn').forEach(b => b.addEventListener('click', () => {
         state.profil.sidebarAccent = b.dataset.val;
@@ -1874,6 +1923,22 @@
         state.profil.showKoi = (b.dataset.val === 'on');
         saveState(); syncSegButtons(); renderHomeWidgets();
       }));
+      document.querySelectorAll('#seg-mini-office .s-seg-btn').forEach(b => b.addEventListener('click', () => {
+        state.profil.showMiniOffice = (b.dataset.val === 'on');
+        saveState(); syncSegButtons(); renderHomeWidgets();
+      }));
+
+      const btnMiniOffice = $('btn-open-mini-office');
+      if (btnMiniOffice) {
+        btnMiniOffice.addEventListener('click', () => {
+          const qp = new URLSearchParams();
+          if (state.profil.unit) qp.set('unit', state.profil.unit);
+          if (state.profil.nama) qp.set('nama', state.profil.nama);
+          if (state.profil.sidebarAccent) qp.set('theme', state.profil.sidebarAccent);
+          window.__de_open_app = { app: 'mini-office', query: qp.toString() };
+          showToast('Membuka Mini-Office ASN...');
+        });
+      }
 
       $('btn-open-profil').addEventListener('click', () => {
         toggleStageView('settings', () => {
