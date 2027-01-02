@@ -248,34 +248,34 @@
     .gear-btn.active { transform: rotate(90deg); }
 
     .mini-office-btn {
-      height: 28px;
-      padding: 0 11px;
+      padding: 8px 14px;
+      min-width: 106px;
       border-radius: 9999px;
-      border: 1px solid var(--glass-line);
+      border: 1px solid rgba(255, 255, 255, 0.72);
       background: var(--neu-btn-bg);
       color: inherit;
       font-family: var(--font-sans);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.01em;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      justify-content: center;
+      gap: 6px;
       cursor: pointer;
       flex-shrink: 0;
       box-shadow: var(--neu-btn-shadow);
-      transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .mini-office-btn .ico { width: 12px; height: 12px; color: var(--accent); transition: color 0.16s ease; }
+    .mini-office-btn .ico { width: 13px; height: 13px; color: var(--accent); transition: color 0.15s ease; }
     .mini-office-btn:hover {
-      background: var(--accent);
-      color: #fff;
-      border-color: transparent;
+      background: linear-gradient(180deg, var(--accent-light) 0%, var(--accent) 100%);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.18);
       box-shadow: var(--neu-accent-shadow);
-      transform: translateY(-1px);
     }
-    .mini-office-btn:hover .ico { color: #fff; }
-    .mini-office-btn:active { box-shadow: var(--neu-btn-pressed); transform: scale(0.97); }
+    .mini-office-btn:hover .ico { color: #FFFFFF; }
+    .mini-office-btn:active { box-shadow: var(--neu-btn-pressed); transform: translateY(1px); }
     .mini-office-btn.hidden { display: none; }
 
     /* =====================================================================
@@ -308,8 +308,8 @@
     .koi-pond-wrap {
       margin: auto -18px -8px -18px;
       padding-top: 2px;
-      flex: 0 0 176px;
-      height: 176px;
+      flex: 0 0 166px;
+      height: 166px;
       border-radius: 0;
       position: relative;
       overflow: hidden;
@@ -657,9 +657,9 @@
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
     }
 
-    .bangga-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 0; }
+    .bangga-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0 4px 0; }
     .bangga-logo-wrap { position: relative; display: inline-flex; align-items: center; cursor: help; }
-    .bangga-logo { height: 28px; width: auto; display: block; object-fit: contain; }
+    .bangga-logo { height: 32px; width: auto; display: block; object-fit: contain; }
     #sidebar-panel.accent-dark .bangga-logo-wrap {
       background: rgba(255, 255, 255, 0.90);
       padding: 4px 10px;
